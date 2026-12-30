@@ -1,15 +1,46 @@
 # Installing Cadence
 
-Cadence is an installable **Progressive Web App (PWA)**. Installation means adding the hosted site to a computer, tablet or phone through a modern browser. **This technical preview does not include signed native Windows, macOS or Linux installers**, and native packaging has not been built or verified. The installation buttons in the README lead to the sections below.
+Cadence is available as **desktop apps for Windows, macOS and Linux** and as an installable **Progressive Web App (PWA)**.
 
-## Before you install
+The README download buttons point to desktop assets on the latest GitHub Release. Those assets are built by `.github/workflows/desktop.yml` on native GitHub runners when a `v*` tag is pushed, so they are **not included** in the repository until that workflow has run. Unsigned builds may show Windows SmartScreen or macOS Gatekeeper warnings; signed and notarised builds are only provided when the release says so.
 
-- Use a published Cadence site over **HTTPS**, or `http://localhost` during development. Service workers and install prompts normally require a secure context.
+## Desktop apps
+
+Release asset names:
+
+| Platform | Assets |
+| --- | --- |
+| Windows (x64) | `Cadence-0.1.0-Windows-Setup.exe`, `Cadence-0.1.0-Windows-Portable.exe` |
+| macOS | `Cadence-0.1.0-macOS-arm64.dmg`, `Cadence-0.1.0-macOS-x64.dmg`, plus `.zip` builds |
+| Linux (x64) | `Cadence-0.1.0-Linux-x86_64.AppImage`, `Cadence-0.1.0-Linux-amd64.deb` |
+
+1. Download the asset for your computer from the GitHub Release.
+2. Check its SHA-256 value against `SHA256SUMS-desktop.txt` in the same release before running it.
+3. Install or launch it. On Windows, run the Setup `.exe` or the portable `.exe`; on macOS, open the `.dmg` and drag Cadence to Applications; on Linux, make the AppImage executable or install the `.deb` with your package manager.
+4. Cadence uses its own local profile (`cadence://app`), separate from any browser-installed PWA. To move records, export a full backup from the old app and import it in the new one.
+
+The desktop apps are built from the same production bundle and scoring engine as the PWA. Each app keeps records in its own local Electron profile on the stable `cadence://app` origin; it does not register the web service worker, because all files are bundled. Packaging configuration lives in `desktop/package.json`; the native build workflow is `.github/workflows/desktop.yml`.
+
+Package metadata currently uses the reserved placeholder homepage `https://cadence.invalid` and maintainer `maintainers@cadence.invalid`. Replace those in `desktop/package.json` with real project URLs before a formal public release; `.invalid` guarantees the placeholder cannot point at a real site.
+
+### Build the installers on GitHub
+
+1. Push the repository source to GitHub on the default branch; committing the contents of `Cadence-v0.1.0-source.zip` is enough. You do not need to commit `release/` outputs.
+2. To test packaging without publishing a release, open **Actions → Build Cadence desktop apps → Run workflow** on the default branch. Windows, macOS and Linux jobs each smoke-test the desktop shell, build their installers and upload them as workflow artifacts.
+3. To create the public download release, publish a GitHub Release with the tag `v0.1.0`. The tag push runs the same three build jobs; once they pass, the release job builds the production site, packages and verifies fresh source/web ZIPs with `SHA256SUMS.txt`, writes `SHA256SUMS-desktop.txt`, and attaches every installer plus both ZIPs and both checksum files to the release.
+4. Confirm the release contains the asset names in the table above and both checksum files before sharing the download buttons.
+
+Builds are unsigned unless the repository owner configures the optional signing secrets referenced by the workflow. macOS signing/notarisation and Windows signing have not been verified from this workspace.
+
+## PWA installation
+
+Installation as a PWA means adding the hosted site to a computer, tablet or phone through a modern browser. Use a published Cadence site over **HTTPS**, or `http://localhost` during development.
+
 - Use a current version of Chrome or Edge on desktop, Chrome on Android, or Safari on iPhone/iPad. Safari on macOS Sonoma or later can add a web app to the Dock.
 - Cadence stores records in the browser profile where you install it. Installing in a different browser, profile or device starts with an empty store. Export a backup from **Data** and import it where needed.
 - This is a technical preview. Review the starter rubrics before real assessment and never use the synthetic demo for decisions about learners.
 
-## Windows
+## Windows (PWA)
 
 Installs in Chrome or Edge on Windows 10/11; the same browser steps also apply on ChromeOS.
 
@@ -22,7 +53,7 @@ Installs in Chrome or Edge on Windows 10/11; the same browser steps also apply o
 
 To remove the app, uninstall it from Windows Settings or the browser’s app list. Removing the app does not automatically erase its IndexedDB data; use **Data → Erase all data** first if you intend to destroy the records.
 
-## macOS
+## macOS (PWA)
 
 1. Open the published Cadence site.
 2. **Chrome or Edge:** choose the install icon in the address bar, or open the browser menu and choose **Install Cadence** / **Install page as app**, then confirm.
@@ -32,7 +63,7 @@ To remove the app, uninstall it from Windows Settings or the browser’s app lis
 
 Safari’s Dock app and Chrome’s installed app keep data in their own browser storage. Moving from one to the other requires a backup export and import.
 
-## Linux
+## Linux (PWA)
 
 1. Open the published Cadence site in Chrome or Chromium.
 2. Choose the install icon in the address bar. Alternatively open the browser menu and choose **Install Cadence**, **Install page as app**, or **Cast, save and share → Install page as app** depending on the browser version.
@@ -40,9 +71,9 @@ Safari’s Dock app and Chrome’s installed app keep data in their own browser 
 4. Launch it from the applications menu, reopen once while online, and confirm the offline cache is ready from the Help page.
 5. Test an offline reopen before relying on it in a classroom without connectivity.
 
-Desktop Linux packaging (`.deb`, `.rpm`, Flatpak or AppImage) is **not included** in this technical preview.
+AppImage and `.deb` desktop packages are built by the desktop workflow described above; RPM and Flatpak packages are not provided.
 
-## Android, iPhone and iPad
+## Android, iPhone and iPad (PWA)
 
 - **Android Chrome:** open the published site, tap the three-dot menu and choose **Install app** or **Add to Home screen**. Confirm.
 - **iPhone or iPad Safari:** open the site, tap **Share**, then **Add to Home Screen**. Confirm with **Add**.
@@ -83,7 +114,7 @@ Open `http://127.0.0.1:4173`. This is a full production build with the service w
 - **Offline start:** navigations are served from the cached `index.html`; same-origin assets are served cache-first. Features do not need a network connection.
 - **Data does not travel with the app code:** an update or reinstall does not create a backup. Records remain in IndexedDB for that origin and browser profile until erased.
 - **Origin changes lose access:** moving from one hostname, port or scheme to another creates a different browser origin with a separate empty database. Export from the old address and import at the new one.
-- **Verify downloads:** check the release ZIP against `release/SHA256SUMS.txt` before hosting. See the README for checksum commands.
+- **Verify downloads:** check the web/source ZIP against `SHA256SUMS.txt` before hosting, and check a desktop installer against `SHA256SUMS-desktop.txt` before running it. See the README for checksum commands.
 
 ## Troubleshooting
 

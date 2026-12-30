@@ -1,0 +1,2 @@
+09dfb28569a8839c47e1196d2bcb1d3d24857a95e48f6dd0b7c0bbc2c23c26b3  Cadence-v0.1.0-source.zip
+0c4170c30b1a9a2911485b0fb06e133c77dc74faf3feab1bd3c1a6c4a5a662c6  Cadence-v0.1.0-web.zip

@@ -74,11 +74,21 @@ if (existsSync(sumsFile)) {
 
 try {
   const source = readZip(resolve(releaseDir, sourceName));
-  for (const required of ["package.json", "package-lock.json", "README.md", "LICENSE", "CHANGELOG.md", "HANDOFF.md", "src/App.tsx", "src/pages/ReviewPage.tsx", "src/pages/DataPage.tsx", "public/manifest.webmanifest", "public/sw.js", "scripts/generate-sw.mjs", "scripts/package-release.mjs", "docs/hero-banner.svg", "docs/screenshots/01-home.png", "docs/screenshots/04-review.png", "docs/screenshots/08-mobile-workbench.png", ".github/workflows/pages.yml"]) {
+  for (const required of ["package.json", "package-lock.json", "README.md", "LICENSE", "CHANGELOG.md", "HANDOFF.md", "src/App.tsx", "src/pages/ReviewPage.tsx", "src/pages/DataPage.tsx", "public/manifest.webmanifest", "public/sw.js", "scripts/generate-sw.mjs", "scripts/package-release.mjs", "docs/hero-banner.svg", "docs/screenshots/01-home.png", "docs/screenshots/04-review.png", "docs/screenshots/08-mobile-workbench.png", ".github/workflows/pages.yml", ".github/workflows/desktop.yml", "desktop/package.json", "desktop/package-lock.json", "desktop/main.cjs", "desktop/preload.cjs", "desktop/build/icon.ico", "desktop/build/icon.icns", "desktop/build/icon.png", "desktop/build/icons/16x16.png", "desktop/build/icons/512x512.png", "scripts/smoke-desktop.mjs"]) {
     check(source.has(required), `source ZIP contains ${required}`);
   }
-  check(![...source.keys()].some((name) => /^(node_modules|dist|release|test-results)\//.test(name)), "source ZIP excludes node_modules, dist, release and test output");
-  check(source.size > 25, `source ZIP has a complete file tree (${source.size} members)`);
+  check(![...source.keys()].some((name) => /^(node_modules|dist|release|test-results)\//.test(name) || /(^|\/)node_modules\//.test(name)), "source ZIP excludes node_modules, dist, release and test output");
+  check(![...source.keys()].some((name) => /^release\/desktop\//.test(name)), "source ZIP excludes built desktop installers");
+  check(source.size > 35, `source ZIP has a complete file tree (${source.size} members)`);
+  let desktopSource = {};
+  try { desktopSource = JSON.parse(source.get("desktop/package.json")?.toString("utf8") ?? "{}"); } catch { desktopSource = {}; }
+  check(desktopSource.version === pkg.version, "source ZIP desktop version matches root version");
+  const desktopBuild = JSON.stringify(desktopSource.build ?? {});
+  for (const target of ['"nsis"', '"portable"', '"dmg"', '"zip"', '"AppImage"', '"deb"']) {
+    check(desktopBuild.includes(target), `source ZIP desktop config includes target ${target}`);
+  }
+  const sourceReadme = source.get("README.md")?.toString("utf8") ?? "";
+  check(!/href="docs\/INSTALL\.md#/.test(sourceReadme) && sourceReadme.includes("releases/latest/download/"), "source ZIP README points download buttons at release assets");
   console.log(`Source ZIP: ${source.size} members`);
 } catch (error) { errors.push(`FAIL source ZIP integrity: ${error instanceof Error ? error.message : String(error)}`); }
 
@@ -90,7 +100,7 @@ try {
   check([...web.keys()].some((name) => /^assets\/.+\.js$/.test(name)), "web ZIP contains a bundled JavaScript asset");
   check([...web.keys()].some((name) => /^assets\/.+\.css$/.test(name)), "web ZIP contains a bundled stylesheet");
   check(!web.has("CNAME"), "web ZIP does not impose a project-specific CNAME");
-  check(![...web.keys()].some((name) => /^(src|tests|node_modules|release)\//.test(name)), "web ZIP contains only built output");
+  check(![...web.keys()].some((name) => /^(src|tests|node_modules|release|desktop)\//.test(name)), "web ZIP contains only built output");
   if (web.has("manifest.webmanifest")) {
     const manifest = JSON.parse(web.get("manifest.webmanifest").toString("utf8"));
     check(manifest.icons?.some((icon) => icon.sizes === "192x192") && manifest.icons?.some((icon) => icon.sizes === "512x512"), "manifest declares 192 and 512 icons");

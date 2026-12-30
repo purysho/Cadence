@@ -4,19 +4,19 @@
 
 **Version 0.1.0 · technical preview · MIT licence**
 
-Cadence is a free, local-first **Progressive Web App (PWA)** for teacher-entered criterion marks. It keeps the teacher in charge: tap or type exact marks while learners talk, save evidence and feedback separately, finalise only when the evidence is complete, and correct later decisions through reasoned amendments rather than silent edits.
+Cadence is a free, local-first **assessment workbench for Windows, macOS and Linux desktop apps, plus an installable Progressive Web App (PWA)**, for teacher-entered criterion marks. It keeps the teacher in charge: tap or type exact marks while learners talk, save evidence and feedback separately, finalise only when the evidence is complete, and correct later decisions through reasoned amendments rather than silent edits.
 
 There are no accounts, servers, adverts, telemetry, recording, AI grading, automatic marking or external runtime fonts and assets. Records stay in this browser’s IndexedDB on this device.
 
 > **Technical preview — not a validated assessment instrument.** The three starter rubrics are original drafts marked `draft_review_pending`. A qualified educator must review every criterion, descriptor, weight and band before real use. Cadence records professional judgements; it does not moderate them or replace school quality assurance.
 
 <p align="center">
-  <a href="docs/INSTALL.md#windows"><img alt="Install Cadence on Windows" src="https://img.shields.io/badge/Windows-Install%20Cadence-0F6B6B?style=for-the-badge"></a>
-  <a href="docs/INSTALL.md#macos"><img alt="Install Cadence on macOS" src="https://img.shields.io/badge/macOS-Install%20Cadence-17323A?style=for-the-badge"></a>
-  <a href="docs/INSTALL.md#linux"><img alt="Install Cadence on Linux" src="https://img.shields.io/badge/Linux-Install%20Cadence-D9613E?style=for-the-badge"></a>
+  <a href="../../releases/latest/download/Cadence-0.1.0-Windows-Setup.exe"><img alt="Download Cadence for Windows" src="https://img.shields.io/badge/Windows-Download%20Cadence-0F6B6B?style=for-the-badge"></a>
+  <a href="../../releases/latest/download/Cadence-0.1.0-macOS-arm64.dmg"><img alt="Download Cadence for macOS" src="https://img.shields.io/badge/macOS-Download%20Cadence-17323A?style=for-the-badge"></a>
+  <a href="../../releases/latest/download/Cadence-0.1.0-Linux-x86_64.AppImage"><img alt="Download Cadence for Linux" src="https://img.shields.io/badge/Linux-Download%20Cadence-D9613E?style=for-the-badge"></a>
 </p>
 
-**These buttons open operating-system-specific PWA installation steps.** Signed native Windows, macOS and Linux installers are **not included** in this technical preview. Cadence installs through a modern browser from the hosted site; a native installer has not been built or verified.
+**These buttons download the matching desktop installer from the latest GitHub Release.** The installers are built on native Windows, macOS and Linux runners by [`.github/workflows/desktop.yml`](.github/workflows/desktop.yml) when a `v*` tag is pushed; until that workflow has run, release assets are **not included** in the repository. Prebuilt, signed or notarised installers are only provided when the release says so; unsigned builds may trigger SmartScreen or Gatekeeper warnings. Prefer the PWA/static option if you do not want to run an unsigned desktop build. See [Desktop apps](#desktop-apps) and [docs/INSTALL.md](docs/INSTALL.md).
 
 ## What Cadence does
 
@@ -59,6 +59,29 @@ Cadence can be installed as a PWA in Chrome or Edge on Windows and ChromeOS, Chr
 
 **Uninstall / erase:** removing the installed app does not necessarily remove its browser storage. To destroy records, use **Data → Erase all data** (double-confirmed), or clear the site’s data in the browser. Export a backup first if you may need the records again.
 
+## Desktop apps
+
+Cadence also builds as real desktop apps using Electron, with the production web bundle inside the app. Each app uses its own local profile on the stable `cadence://app` origin, so records persist between launches and stay separate from any browser-installed PWA. The desktop window has no Node.js access, denies device permissions and blocks navigation away from the app origin.
+
+| Platform | Release assets |
+| --- | --- |
+| Windows | `Cadence-0.1.0-Windows-Setup.exe` (installer), `Cadence-0.1.0-Windows-Portable.exe` |
+| macOS | `Cadence-0.1.0-macOS-arm64.dmg`, `Cadence-0.1.0-macOS-x64.dmg` (plus `.zip` builds) |
+| Linux | `Cadence-0.1.0-Linux-x86_64.AppImage`, `Cadence-0.1.0-Linux-amd64.deb` |
+
+These assets are produced by `.github/workflows/desktop.yml` on native GitHub runners. **They are not committed to the repository**; pushing a `v*` tag runs the workflow and attaches the installers, `SHA256SUMS-desktop.txt`, freshly built source/web ZIPs and `SHA256SUMS.txt` to the GitHub Release. You do not need to commit `release/`. Builds are unsigned unless signing secrets are configured, and no app-store listing or automatic updater is included.
+
+To build locally on your own operating system:
+
+```bash
+npm ci
+npm ci --prefix desktop
+node desktop/node_modules/electron/install.js
+npm run desktop:dist:linux   # or desktop:dist:win / desktop:dist:mac
+```
+
+Run `npm run desktop:start` for a development launch of the desktop shell against the built `dist/` bundle. Note that `desktop/package.json` uses placeholder `https://cadence.invalid` homepage and maintainer metadata until the owner supplies real public URLs. See [docs/INSTALL.md](docs/INSTALL.md) for package-specific steps, the GitHub workflow run instructions and the PWA fallback.
+
 ## Run from source
 
 Requirements: Node.js 22, 23 or 24 and npm. The lockfile pins a reproducible dependency tree.
@@ -89,7 +112,7 @@ The `release/` folder contains two deterministic archives and one checksum file:
 | File | Purpose |
 | --- | --- |
 | `release/Cadence-v0.1.0-web.zip` | Built static site for GitHub Pages or any static HTTPS host. Contains only `dist` output: HTML, bundled CSS/JS, manifest, icons, `.nojekyll` and generated `sw.js`. No `CNAME` is imposed. |
-| `release/Cadence-v0.1.0-source.zip` | Complete source tree without `node_modules`, `dist`, `release`, test output or `.git`. Includes tests, docs, screenshots and scripts. |
+| `release/Cadence-v0.1.0-source.zip` | Complete source tree without `node_modules` (including `desktop/node_modules`), `dist`, `release`, test output or `.git`. Includes tests, docs, screenshots, scripts, `desktop/*` and both workflows. |
 | `release/SHA256SUMS.txt` | SHA-256 checksums for both ZIPs. |
 
 Verify downloads before use:
@@ -111,11 +134,11 @@ npm run typecheck
 npm test
 npm run build
 npm run package             # writes both ZIPs and SHA256SUMS.txt
-npm run verify:artifacts    # checks checksums, ZIP CRCs, members, PWA files and screenshots
-npm run check:release       # checks docs, privacy/no-network rules and re-runs artifact verification
+npm run verify:artifacts    # checks checksums, ZIP CRCs, members, desktop files, PWA files and screenshots
+npm run check:release       # checks docs, desktop config/download links/workflow, privacy/no-network rules and re-runs artifact verification
 ```
 
-`release/SHA256SUMS.txt` is the authoritative list of archive hashes; it is regenerated whenever the archives are rebuilt. Packaging is deterministic for a fixed source tree and build output.
+`release/SHA256SUMS.txt` is the authoritative list of archive hashes; it is regenerated whenever the archives are rebuilt. Packaging is deterministic for a fixed source tree and build output. The tag workflow rebuilds and verifies these archives before attaching them to the release, so you do not need to commit `release/` when using the GitHub workflow.
 
 ## Upload to GitHub with GitHub Desktop
 
@@ -123,8 +146,8 @@ npm run check:release       # checks docs, privacy/no-network rules and re-runs 
 2. In **GitHub Desktop**, choose **File → Add local repository**, select that folder, and create a repository when prompted (or initialise one first with **File → New repository** and copy the files into it).
 3. Enter a short summary such as `Cadence v0.1.0 technical preview` and choose **Commit to main**.
 4. Choose **Publish repository**. Uncheck **Keep this code private** if you want free GitHub Pages hosting on a public repository.
-5. Keep `release/` in the repository if you want the ZIPs downloadable from the repository page. For a public download page, create a GitHub Release, tag `v0.1.0`, and attach both ZIPs plus `SHA256SUMS.txt`.
-6. Never commit real learner data, school exports or backup files. The repository contains synthetic data only.
+5. To test the native builds without publishing, open **Actions → Build Cadence desktop apps → Run workflow**; each OS uploads its installers as workflow artifacts. To publish downloads, create a GitHub Release with the tag `v0.1.0`: the tag workflow smoke-tests and builds the desktop apps, rebuilds and verifies the source/web ZIPs, then attaches every installer, both ZIPs and both checksum files to the release. The README download buttons then resolve to the real assets.
+6. Never commit real learner data, school exports or backup files. The repository contains synthetic data only. Commit `release/*.zip` only if you specifically want them in the repository page; the tag workflow does not depend on them.
 
 ## Publish with GitHub Pages
 

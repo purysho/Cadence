@@ -104,7 +104,7 @@ export function HelpPage({ query }: { query: URLSearchParams }) {
           <section id="install">
             <span className="kicker">06 · Install as an app</span>
             <h2>Install and offline use</h2>
-            <p>Cadence is an installable Progressive Web App. That means it runs from a secure website and can be added to a computer or tablet without an app store. <strong>No signed native Windows, macOS or Linux installers are included in this technical preview</strong>, and native installation has not been verified.</p>
+            <p>Cadence comes in two forms: <strong>desktop apps for Windows, macOS and Linux</strong>, and an <strong>installable Progressive Web App</strong> for browsers and mobile. Both run the same local-first workbench. The desktop apps bundle the built files in an Electron shell with their own local profile; they are not browser shortcuts. The included GitHub Actions workflow builds native packages on each operating system. Whether a package is code-signed depends on certificates configured by the release owner, so check the release notes before downloading.</p>
             <div className="install-status-grid">
               <div><span>Running as installed app</span><strong>{install.installed ? "Yes" : "No"}</strong></div>
               <div><span>Browser install prompt available</span><strong>{install.canInstall ? "Yes" : "Not currently"}</strong></div>
@@ -112,19 +112,26 @@ export function HelpPage({ query }: { query: URLSearchParams }) {
               <div><span>Connection</span><strong>{online ? "Online" : "Offline"}</strong></div>
             </div>
             {install.canInstall ? <button type="button" className="btn btn--primary" onClick={() => void install.promptInstall()}><Icon name="install" size={17} /> Install Cadence</button> : null}
-            <h3>Windows and ChromeOS (Chrome or Edge)</h3>
+            <h3>Windows, macOS and Linux desktop apps</h3>
+            <ol>
+              <li>Download the package for your computer from the project’s Releases page: <code>Cadence-0.1.0-Windows-Setup.exe</code> (or the portable <code>.exe</code>), the macOS <code>.dmg</code> / <code>.zip</code>, or the Linux <code>.AppImage</code> / <code>.deb</code>.</li>
+              <li>Check its SHA-256 value against the release’s <code>SHA256SUMS-desktop.txt</code> before running it.</li>
+              <li>Install or launch the app. If the release is unsigned, Windows SmartScreen or macOS Gatekeeper may warn you; only continue if you trust the source and the checksum matches. Signed and notarised builds are only provided when the release says so.</li>
+              <li>Each desktop app keeps records in its own local profile, separate from any browser-installed PWA. To move records, export a full backup from the old app and import it in the new one.</li>
+            </ol>
+            <h3>PWA on Windows and ChromeOS (Chrome or Edge)</h3>
             <ol>
               <li>Open the published Cadence site in Chrome or Edge.</li>
               <li>Wait for the page to finish loading, then choose the install icon in the address bar, or open the browser menu and choose <em>Install Cadence</em> / <em>Apps → Install this site as an app</em>.</li>
               <li>Confirm. Cadence opens in its own window and its app shell is cached for offline use.</li>
             </ol>
-            <h3>macOS (Chrome, Edge or Safari)</h3>
+            <h3>PWA on macOS (Chrome, Edge or Safari)</h3>
             <ol>
               <li>In Chrome or Edge, use the install icon in the address bar or <em>Install Cadence</em> in the browser menu.</li>
               <li>In Safari on macOS Sonoma or later, choose <em>File → Add to Dock</em>.</li>
               <li>Launch Cadence from Applications or the Dock. Local data belongs to that browser profile.</li>
             </ol>
-            <h3>Linux (Chrome or Chromium)</h3>
+            <h3>PWA on Linux (Chrome or Chromium)</h3>
             <ol>
               <li>Open the published Cadence site in Chrome or Chromium.</li>
               <li>Use the install icon in the address bar, or the browser menu’s <em>Install Cadence</em> / <em>Cast, save and share → Install page as app</em>.</li>
@@ -132,7 +139,7 @@ export function HelpPage({ query }: { query: URLSearchParams }) {
             </ol>
             <h3>Android, iPad and iPhone</h3>
             <p>On Android Chrome, choose <em>Install app</em> or <em>Add to Home screen</em>. On iPhone or iPad Safari, choose <em>Share → Add to Home Screen</em>.</p>
-            <div className="notice notice--info"><Icon name="info" size={18} /><span><strong>Offline cache:</strong> the production build registers a service worker that precaches its own files. After the first successful load, reopen the installed app once while still online to confirm the cache is ready. The offline indicator in the app header changes to “Offline” and local saving continues to work.</span></div>
+            <div className="notice notice--info"><Icon name="info" size={18} /><span><strong>Offline use:</strong> desktop builds bundle every file and start without a connection. The website production build registers a service worker that precaches its own files; after the first successful load, reopen the installed PWA once while still online to confirm the cache is ready. The offline indicator in the app header changes to “Offline” and local saving continues to work.</span></div>
           </section>
 
           <section id="limits">
@@ -143,7 +150,7 @@ export function HelpPage({ query }: { query: URLSearchParams }) {
               <li>Cadence records professional judgements; it does not moderate them, guarantee comparability between markers, or replace school quality-assurance processes.</li>
               <li>There are no accounts, multi-device sync, automatic marking, AI feedback, audio recording, ranking or analysis beyond the documented exact totals.</li>
               <li>Reports are generic teacher-feedback sheets. Your school remains responsible for accessibility arrangements, data protection, retention and any statutory reporting format.</li>
-              <li>No external hosting, public deployment, release tag or app-store listing is made by this workspace. Installation applies to the PWA/static build you host or run.</li>
+              <li>Desktop packages are built by the included workflow on native Windows, macOS and Linux runners. They are unsigned unless the release notes say otherwise, and no app-store listing or automatic update service is provided. Installation applies to the desktop build or PWA/static build you choose to run.</li>
             </ul>
           </section>
         </article>

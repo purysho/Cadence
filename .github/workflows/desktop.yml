@@ -1,0 +1,160 @@
+name: Build Cadence desktop apps
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: ${{ matrix.label }} desktop package
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+            label: Windows
+            command: dist:win
+            smoke: npm run test:desktop
+          - os: macos-latest
+            platform: macos
+            label: macOS
+            command: dist:mac
+            smoke: npm run test:desktop
+          - os: ubuntu-latest
+            platform: linux
+            label: Linux
+            command: dist:linux
+            smoke: xvfb-run -a npm run test:desktop
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+
+      - name: Install web dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build production web bundle
+        run: npm run build
+
+      - name: Install desktop dependencies and runtime
+        run: |
+          npm ci --no-audit --no-fund --prefix desktop
+          node desktop/node_modules/electron/install.js
+
+      - name: Install Linux display and Electron libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth binutils libnss3 libgbm1
+          # Ubuntu 24.04 renamed GTK 3 and ALSA runtime packages; fall back for older runners.
+          sudo apt-get install -y libgtk-3-0t64 || sudo apt-get install -y libgtk-3-0
+          sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2
+
+      - name: Smoke-test desktop shell
+        run: ${{ matrix.smoke }}
+        timeout-minutes: 5
+
+      - name: Build desktop installers
+        run: npm --prefix desktop run ${{ matrix.command }}
+        timeout-minutes: 20
+        env:
+          # Optional signing/notarisation secrets. Unsigned builds are produced when these are empty.
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+
+      - name: List built installers
+        shell: bash
+        run: ls -lh release/desktop
+
+      - name: Upload desktop installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cadence-${{ matrix.platform }}-installers
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            release/desktop/*.exe
+            release/desktop/*.dmg
+            release/desktop/*.zip
+            release/desktop/*.AppImage
+            release/desktop/*.deb
+
+  release:
+    name: Attach desktop installers to tagged release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install pinned web dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build production web bundle
+        run: npm run build
+
+      - name: Build and verify source and web archives
+        shell: bash
+        run: |
+          npm run package
+          npm run verify:artifacts
+          (cd release && sha256sum -c SHA256SUMS.txt)
+
+      - name: Download all desktop artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: Cadence-*-installers
+          path: release-assets
+          merge-multiple: true
+
+      - name: Write desktop SHA-256 checksums
+        shell: bash
+        run: |
+          cd release-assets
+          find . -maxdepth 1 -type f ! -name 'SHA256SUMS*' -printf '%f\n' | sort | while IFS= read -r file; do
+            sha256sum "$file"
+          done > SHA256SUMS-desktop.txt
+          cat SHA256SUMS-desktop.txt
+
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-assets/*
+            release/*.zip
+            release/SHA256SUMS.txt

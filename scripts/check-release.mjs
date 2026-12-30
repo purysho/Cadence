@@ -13,7 +13,7 @@ check(pkg.version === "0.1.0", "package version is 0.1.0");
 check(pkg.license === "MIT", "package declares MIT licence");
 check(pkg.engines?.node === ">=22 <25", "Node engine range is documented");
 check(existsSync(resolve(root, "package-lock.json")), "package-lock.json is committed for reproducible installs");
-for (const script of ["typecheck", "test", "test:e2e", "build", "package", "verify:artifacts", "check:release", "capture:screenshots"]) {
+for (const script of ["typecheck", "test", "test:e2e", "build", "package", "verify:artifacts", "check:release", "capture:screenshots", "desktop:install", "desktop:start", "desktop:dist", "test:desktop"]) {
   check(Boolean(pkg.scripts?.[script]), `package script ${script} exists`);
 }
 for (const file of ["index.html", "public/manifest.webmanifest", "public/icons/icon.svg", "public/icons/icon-192.png", "public/icons/icon-512.png", "public/.nojekyll", "scripts/generate-sw.mjs", "scripts/generate-icons.mjs", "public/sw.js"]) {
@@ -39,8 +39,57 @@ for (const n of ["01-home", "02-workbench", "04-review", "05-data", "06-help", "
 for (const term of ["Windows", "macOS", "Linux", "GitHub Desktop", "SHA256SUMS.txt", "technical preview", "not included", "PWA"]) {
   check(readme.toLowerCase().includes(term.toLowerCase()), `README explains ${term}`);
 }
-for (const doc of ["docs/HELP.md", "docs/PRIVACY.md", "docs/ACCESSIBILITY.md", "docs/CONTENT_REVIEW.md", "docs/ASSESSMENT_LIMITS.md", "docs/INSTALL.md", "docs/TRACEABILITY.md", "docs/RELEASE_CANDIDATE.md", "docs/adr/0001-local-first-architecture.md", "LICENSE", "CHANGELOG.md", "HANDOFF.md", ".github/workflows/pages.yml"]) {
+for (const doc of ["docs/HELP.md", "docs/PRIVACY.md", "docs/ACCESSIBILITY.md", "docs/CONTENT_REVIEW.md", "docs/ASSESSMENT_LIMITS.md", "docs/INSTALL.md", "docs/TRACEABILITY.md", "docs/RELEASE_CANDIDATE.md", "docs/adr/0001-local-first-architecture.md", "LICENSE", "CHANGELOG.md", "HANDOFF.md", ".github/workflows/pages.yml", ".github/workflows/desktop.yml"]) {
   check(existsSync(resolve(root, doc)) && statSync(resolve(root, doc)).size > 120, `${doc} exists and is not a stub`);
+}
+
+// Desktop shell, native packaging configuration, download buttons and CI workflow.
+for (const file of ["desktop/package.json", "desktop/package-lock.json", "desktop/main.cjs", "desktop/preload.cjs", "desktop/build/icon.ico", "desktop/build/icon.icns", "desktop/build/icon.png", "desktop/build/icons/16x16.png", "desktop/build/icons/256x256.png", "desktop/build/icons/512x512.png", "scripts/smoke-desktop.mjs"]) {
+  check(existsSync(resolve(root, file)), `${file} exists`);
+}
+const desktopPkg = JSON.parse(text("desktop/package.json") || "{}");
+check(desktopPkg.version === pkg.version, "desktop version matches the root package version");
+check(desktopPkg.private === true, "desktop package is marked private");
+check(desktopPkg.main === "main.cjs", "desktop package entry is main.cjs");
+check(Boolean(desktopPkg.devDependencies?.electron) && Boolean(desktopPkg.devDependencies?.["electron-builder"]), "desktop Electron and electron-builder versions are pinned");
+check(desktopPkg.build?.extraResources?.some((entry) => entry.from === "../dist" && entry.to === "web"), "desktop build packages dist/ as its bundled web root");
+const winTargetConfig = JSON.stringify(desktopPkg.build?.win?.target ?? []);
+check(winTargetConfig.includes('"nsis"') && winTargetConfig.includes('"portable"'), "desktop build configures Windows installer and portable targets");
+const macTargetConfig = JSON.stringify(desktopPkg.build?.mac?.target ?? []);
+check(macTargetConfig.includes('"dmg"') && macTargetConfig.includes('"zip"') && macTargetConfig.includes('"x64"') && macTargetConfig.includes('"arm64"'), "desktop build configures macOS Intel and Apple silicon dmg/zip targets");
+const linuxTargetConfig = JSON.stringify(desktopPkg.build?.linux?.target ?? []);
+check(linuxTargetConfig.includes('"AppImage"') && linuxTargetConfig.includes('"deb"'), "desktop build configures Linux AppImage and deb targets");
+const assetNames = [
+  "Cadence-${version}-Windows-Setup.${ext}",
+  "Cadence-${version}-Windows-Portable.${ext}",
+  "Cadence-${version}-macOS-${arch}.${ext}",
+  "Cadence-${version}-Linux-x86_64.${ext}",
+  "Cadence-${version}-Linux-amd64.${ext}",
+];
+for (const name of assetNames) check(JSON.stringify(desktopPkg.build).includes(name), `desktop config names artifact ${name}`);
+const desktopMain = text("desktop/main.cjs");
+for (const term of ["registerSchemesAsPrivileged", "contextIsolation: true", "nodeIntegration: false", "sandbox: true", "setPermissionRequestHandler", "will-navigate", "will-attach-webview", "requestSingleInstanceLock", "protocol.handle(APP_SCHEME"]) {
+  check(desktopMain.includes(term), `desktop main process includes ${term}`);
+}
+// The custom origin is assembled from constants; verify the pieces explicitly.
+check(desktopMain.includes("const APP_SCHEME = \"cadence\"") && desktopMain.includes("const APP_HOST = \"app\"") && desktopMain.includes("${APP_SCHEME}://${APP_HOST}"), "desktop main process fixes the cadence://app origin");
+check(text("scripts/smoke-desktop.mjs").includes("\"cadence://app\""), "desktop smoke test asserts the cadence://app origin");
+const preload = text("desktop/preload.cjs");
+check(preload.includes("contextBridge.exposeInMainWorld") && preload.includes("cadenceDesktop"), "desktop preload exposes the minimal cadenceDesktop bridge");
+check(!preload.includes("ipcRenderer") && !preload.includes("require(\"node:fs") && !preload.includes("require(\"electron\").ipcRenderer"), "desktop preload exposes no IPC or filesystem capability");
+
+const downloadLinks = [...readme.matchAll(/href="([^"]*releases\/latest\/download\/[^"]+)"/g)].map((match) => match[1]);
+check(downloadLinks.length >= 3, "README desktop download buttons target release assets");
+check(!/href="docs\/INSTALL\.md#/.test(readme), "README desktop buttons no longer open installation instructions");
+for (const asset of [`Cadence-${pkg.version}-Windows-Setup.exe`, `Cadence-${pkg.version}-macOS-arm64.dmg`, `Cadence-${pkg.version}-Linux-x86_64.AppImage`]) {
+  check(downloadLinks.some((link) => link.endsWith(asset)), `README download buttons include ${asset}`);
+}
+check(readme.includes("## Desktop apps") && readme.includes("SHA256SUMS-desktop.txt"), "README documents desktop apps and their checksum file");
+const installDoc = text("docs/INSTALL.md");
+check(installDoc.includes("## Desktop apps") && installDoc.includes("SHA256SUMS-desktop.txt"), "installation guide covers desktop packages and checksums");
+const workflow = text(".github/workflows/desktop.yml");
+for (const term of ["windows-latest", "macos-latest", "ubuntu-latest", "dist:win", "dist:mac", "dist:linux", "node desktop/node_modules/electron/install.js", "xvfb-run -a npm run test:desktop", "SHA256SUMS-desktop.txt", "release/SHA256SUMS.txt", "binutils", "refs/tags/v", "softprops/action-gh-release"]) {
+  check(workflow.includes(term), `desktop workflow includes ${term}`);
 }
 
 // Source must not reach the network or embed remote assets.

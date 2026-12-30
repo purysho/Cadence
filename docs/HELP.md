@@ -101,9 +101,18 @@ Import files are capped at 20 MiB. Malformed JSON, unsupported schema versions, 
 
 ## Install and offline use
 
-Cadence is an **installable Progressive Web App**. It runs from a secure website and can be added to a computer or tablet without an app store. **No signed native Windows, macOS or Linux installers are included in this technical preview**, and native installation has not been verified.
+Cadence comes in two forms: **desktop apps for Windows, macOS and Linux**, and an **installable Progressive Web App (PWA)** for browsers and mobile. Both run the same local-first workbench. The desktop apps bundle the built files in an Electron shell with their own local profile; they are not browser shortcuts. The included GitHub Actions workflow builds native packages on each operating system. Whether a package is code-signed depends on certificates configured by the release owner, so check the release notes before downloading.
 
 The Help page shows live status for: running as installed app, browser install prompt available, offline cache ready or not active, and online/offline connection.
+
+### Desktop apps
+
+1. Download the package for your computer from the project’s Releases page: `Cadence-0.1.0-Windows-Setup.exe` (or the portable `.exe`), the macOS `.dmg` / `.zip`, or the Linux `.AppImage` / `.deb`.
+2. Check its SHA-256 value against the release’s `SHA256SUMS-desktop.txt` before running it.
+3. Install or launch the app. If the release is unsigned, Windows SmartScreen or macOS Gatekeeper may warn you; only continue if you trust the source and the checksum matches. Signed and notarised builds are only provided when the release says so.
+4. Each desktop app keeps records in its own local profile, separate from any browser-installed PWA. To move records, export a full backup from the old app and import it in the new one.
+
+### PWA
 
 - **Windows and ChromeOS (Chrome or Edge):** open the published site, use the install icon in the address bar or **Install Cadence** / **Apps → Install this site as an app** in the browser menu, then confirm.
 - **macOS:** in Chrome or Edge, use the install icon or **Install Cadence** in the menu. In Safari on macOS Sonoma or later, choose **File → Add to Dock**. Launch from Applications or the Dock.
@@ -111,7 +120,7 @@ The Help page shows live status for: running as installed app, browser install p
 - **Android:** in Chrome, choose **Install app** or **Add to Home screen**.
 - **iPhone or iPad:** in Safari, choose **Share → Add to Home Screen**.
 
-**Offline cache:** the production build registers a service worker that precaches its own files. After the first successful load, reopen the installed app once while still online to confirm the cache is ready. The header indicator changes to “Offline” when the connection drops, and local saving continues. Development mode has no service worker by design. Full host-specific steps are in [INSTALL.md](INSTALL.md).
+**Offline use:** desktop builds bundle every file and start without a connection. The website production build registers a service worker that precaches its own files; after the first successful load, reopen the installed PWA once while still online to confirm the cache is ready. The header indicator changes to “Offline” when the connection drops, and local saving continues. Development mode has no service worker by design. Full host-specific steps are in [INSTALL.md](INSTALL.md).
 
 ## Limits of the technical preview
 
@@ -119,7 +128,7 @@ The Help page shows live status for: running as installed app, browser install p
 - Cadence records professional judgements; it does not moderate them, guarantee comparability between markers, or replace school quality-assurance processes.
 - There are no accounts, multi-device sync, automatic marking, AI feedback, audio recording, ranking, spell-checking, attendance records or analytics beyond the documented exact totals.
 - Reports are generic teacher-feedback sheets. Your school remains responsible for accessibility arrangements, data protection, retention and any statutory reporting format.
-- Browser automation currently covers Chromium desktop only. Other browsers, mobile manual testing, screen-reader testing and native installers require separate verification.
-- No external hosting, public deployment, release tag or app-store listing is made by this workspace. Installation applies to the PWA/static build you host or run.
+- Browser automation currently covers Chromium desktop only. Other browsers, mobile manual testing, screen-reader testing and Windows/macOS installer runs on GitHub require separate verification.
+- Desktop packages are built by the included workflow on native Windows, macOS and Linux runners. They are unsigned unless the release notes say otherwise, and no app-store listing or automatic update service is provided. Installation applies to the desktop build or PWA/static build you choose to run.
 
 See [ASSESSMENT_LIMITS.md](ASSESSMENT_LIMITS.md) for the full statement of scope.

@@ -88,8 +88,69 @@ function render(size) {
   return encodePng(size, out);
 }
 
+const rendered = new Map();
+function pngFor(size) {
+  if (!rendered.has(size)) rendered.set(size, render(size));
+  return rendered.get(size);
+}
+
 for (const size of [192, 512]) {
   const file = resolve(outDir, `icon-${size}.png`);
-  writeFileSync(file, render(size));
+  writeFileSync(file, pngFor(size));
   console.log(`Wrote ${file}`);
 }
+
+// Desktop launcher icons for electron-builder (ICO for Windows, ICNS for macOS, PNG set for Linux).
+const buildDir = resolve(root, "desktop/build");
+const desktopIconsDir = resolve(buildDir, "icons");
+mkdirSync(desktopIconsDir, { recursive: true });
+const desktopSizes = [16, 24, 32, 48, 64, 128, 256, 512];
+for (const size of desktopSizes) {
+  const file = resolve(desktopIconsDir, `${size}x${size}.png`);
+  writeFileSync(file, pngFor(size));
+}
+writeFileSync(resolve(buildDir, "icon.png"), pngFor(512));
+
+function buildIco(sizes) {
+  const images = sizes.map((size) => ({ size, data: pngFor(size) }));
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(images.length, 4);
+  const entries = [];
+  let offset = 6 + 16 * images.length;
+  for (const image of images) {
+    const entry = Buffer.alloc(16);
+    entry[0] = image.size >= 256 ? 0 : image.size;
+    entry[1] = image.size >= 256 ? 0 : image.size;
+    entry[2] = 0;
+    entry[3] = 0;
+    entry.writeUInt16LE(1, 4);
+    entry.writeUInt16LE(32, 6);
+    entry.writeUInt32LE(image.data.length, 8);
+    entry.writeUInt32LE(offset, 12);
+    entries.push(entry);
+    offset += image.data.length;
+  }
+  return Buffer.concat([header, ...entries, ...images.map((image) => image.data)]);
+}
+
+function buildIcns(entries) {
+  const chunks = entries.map(([type, size]) => {
+    const data = pngFor(size);
+    const header = Buffer.alloc(8);
+    header.write(type, 0, "ascii");
+    header.writeUInt32BE(data.length + 8, 4);
+    return Buffer.concat([header, data]);
+  });
+  const header = Buffer.alloc(8);
+  header.write("icns", 0, "ascii");
+  header.writeUInt32BE(8 + chunks.reduce((sum, chunk) => sum + chunk.length, 0), 4);
+  return Buffer.concat([header, ...chunks]);
+}
+
+writeFileSync(resolve(buildDir, "icon.ico"), buildIco([16, 24, 32, 48, 64, 128, 256]));
+writeFileSync(resolve(buildDir, "icon.icns"), buildIcns([
+  ["icp4", 16], ["icp5", 32], ["icp6", 64], ["ic07", 128], ["ic08", 256], ["ic09", 512],
+]));
+console.log(`Wrote desktop icons in ${buildDir}`);
