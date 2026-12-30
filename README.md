@@ -100,7 +100,7 @@ Cadence also builds as real desktop apps using Electron, with the production web
 
 These assets are produced by `.github/workflows/desktop.yml` on native GitHub runners. **They are not committed to the repository**; pushing tag `v0.1.1` runs the workflow and attaches the installers, `SHA256SUMS-desktop.txt`, freshly built source/web ZIPs and `SHA256SUMS.txt` to the GitHub Release. You do not need to commit `release/`. Builds are unsigned unless signing secrets are configured, and no app-store listing or automatic updater is included.
 
-The macOS job now runs the Intel and Apple silicon builds as separate explicit steps (`dist:mac:x64`, then `dist:mac:arm64`), because passing `--mac dmg zip` on the command line previously let electron-builder build only the runner’s host architecture. That is the likely cause of the missing Intel Mac assets in v0.1.0; the fix is verified by unit tests and by the macOS architecture check in `scripts/verify-desktop-build.mjs`, and awaits a tagged CI run for confirmation.
+The macOS job now runs the Intel and Apple silicon builds as separate explicit steps (`dist:mac:x64`, then `dist:mac:arm64`), because passing `--mac dmg zip` on the command line previously let electron-builder build only the runner’s host architecture. That is the likely cause of the missing Intel Mac assets in v0.1.0; the fix is verified by unit tests and by the macOS architecture check in `scripts/verify-desktop-build.mjs`, and awaits a tagged CI run for confirmation. The job runs on GitHub’s `macos-15-intel` runner pool because the arm64 pool left the first tagged run queued until GitHub cancelled it for capacity.
 
 To build locally on your own operating system:
 

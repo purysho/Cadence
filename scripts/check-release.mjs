@@ -115,7 +115,7 @@ check(installDoc.includes("## Desktop apps") && installDoc.includes("SHA256SUMS-
 check(installDoc.includes(`Cadence-${VERSION}-macOS-x64.dmg`), "installation guide lists the Intel macOS asset for the new version");
 check(installDoc.includes("v0.1.0"), "installation guide states the current published release accurately");
 const workflow = text(".github/workflows/desktop.yml");
-for (const term of ["windows-latest", "macos-latest", "ubuntu-latest", "dist:win", "dist:mac", "dist:linux", "node desktop/node_modules/electron/install.js", "xvfb-run -a npm run test:desktop", "CADENCE_SMOKE_NO_SANDBOX", "Configure optional code signing", "SHA256SUMS-desktop.txt", "release/SHA256SUMS.txt", "binutils", "refs/tags/v", "softprops/action-gh-release", "verify-desktop-build.mjs", "verify:release-manifest", "Verify release tag matches package version", "Verify required desktop artifacts", "Verify complete release manifest before publishing"]) {
+for (const term of ["windows-latest", "macos-15-intel", "ubuntu-latest", "dist:win", "dist:mac", "dist:linux", "node desktop/node_modules/electron/install.js", "xvfb-run -a npm run test:desktop", "CADENCE_SMOKE_NO_SANDBOX", "Configure optional code signing", "SHA256SUMS-desktop.txt", "release/SHA256SUMS.txt", "binutils", "refs/tags/v", "softprops/action-gh-release", "verify-desktop-build.mjs", "verify:release-manifest", "Verify release tag matches package version", "Verify required desktop artifacts", "Verify complete release manifest before publishing"]) {
   check(workflow.includes(term), `desktop workflow includes ${term}`);
 }
 check(workflow.indexOf("Verify required desktop artifacts") < workflow.indexOf("Upload desktop installers"), "desktop workflow verifies build output before uploading");

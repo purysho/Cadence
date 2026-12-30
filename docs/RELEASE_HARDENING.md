@@ -73,9 +73,17 @@ The wording of any R01–R10 items in the attached reference is not stored in th
 | Deterministic archives | PASS | `npm run package` rebuilds `release/Cadence-v0.1.1-source.zip`, `release/Cadence-v0.1.1-web.zip`, `release/SHA256SUMS.txt`. |
 | Artifact and release checks | PASS | `npm run verify:artifacts` and `npm run check:release` pass on the final tree; exact counts recorded in `HANDOFF.md` / `RELEASE_CANDIDATE.md`. |
 
+### Remote v0.1.1 tag runs — macOS runner capacity (verified via GitHub API, 30 December 2026)
+
+- The owner pushed `main` at `46e5ccc` (commit message “v0.1.3”; all version fields remain 0.1.1) and tag `v0.1.1` → `46e5ccc`. v0.1.0 is unchanged.
+- Run `52767391244` (tag `v0.1.1`, attempt 1): **Windows desktop package** and **Linux desktop package** succeeded and uploaded their installers; the **macOS desktop package** job (`labels: ['macos-latest']`) has zero steps, `runner_id: 0`, started 14:13:00Z and was cancelled at 14:28:00Z. GitHub’s annotations: “The job was not acquired by Runner of type hosted even after multiple attempts” and “Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.” The release job was skipped, so nothing was published.
+- Run attempt 2 (“Re-run failed jobs”): same macOS cancellation, plus a GitHub “Internal server error” annotation (correlation ID `53727691-584b-4edf-a750-d0c881289ff2`).
+- **Mitigation:** the macOS matrix entry now uses `os: macos-15-intel` (GitHub’s Intel macOS 15 pool, free for public repositories) instead of `macos-latest` (arm64). `dist:mac` still runs `dist:mac:x64` then `dist:mac:arm64`, so both architectures are produced; the `lipo` check verifies both slices. `scripts/check-release.mjs` requires `macos-15-intel`.
+- Because tag `v0.1.1` already exists on `46e5ccc` (without this change) and no release was ever published from it, the tag must be moved: push the workflow fix to `main`, delete remote tag `v0.1.1`, re-create it on the new `main` commit and push. Never touch `v0.1.0`.
+
 ## 5. Blockers and NOT RUN items
 
-- **Tagged v0.1.1 workflow / macOS x64 confirmation:** NOT RUN — requires owner push of tag `v0.1.1`.
+- **Tagged v0.1.1 workflow / macOS x64 confirmation:** PARTIAL — on tag run `52767391244` Windows and Linux packages built and passed artifact verification, but GitHub cancelled the queued macOS job for runner capacity and the release job was skipped. After switching to `macos-15-intel`, the tagged re-run is NOT YET RUN; the release is not published until it succeeds with all eight installers.
 - **Installed-package launch, install, update and uninstall on Windows, macOS and Linux; Linux `.deb`/AppImage install checks:** NOT RUN here; CI build+smoke is not an installed-binary test.
 - **Code signing and notarisation:** NOT RUN; builds are unsigned unless owner configures secrets.
 - **Windows and macOS desktop shell smoke:** NOT RUN outside GitHub Actions.
@@ -102,6 +110,20 @@ git add -A
 git commit -m "Cadence v0.1.1 release hardening"
 git push origin main
 node -p "require('./package.json').version"   # must print 0.1.1
+git tag -a v0.1.1 -m "Cadence v0.1.1"
+git push origin v0.1.1
+```
+
+### If tag `v0.1.1` already exists on an older commit (runner-fix case)
+
+The tag `v0.1.1` was pushed on `46e5ccc` before the `macos-15-intel` fix; no release was published from it. After committing and pushing the fixed workflow to `main`, move the tag (this never touches `v0.1.0`):
+
+```powershell
+git checkout main
+git pull --ff-only origin main
+git push origin main
+git push origin :refs/tags/v0.1.1
+git tag -d v0.1.1
 git tag -a v0.1.1 -m "Cadence v0.1.1"
 git push origin v0.1.1
 ```

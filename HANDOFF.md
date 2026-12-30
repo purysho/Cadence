@@ -26,6 +26,8 @@
 
 **Still NOT RUN / BLOCKED:** tagged `v0.1.1` GitHub workflow and macOS x64 confirmation; installed-package launch/install/update/uninstall on any OS; signing/notarisation; Windows/macOS desktop smoke outside CI; Safari/WebKit, mobile, physical devices and Firefox offline; manual keyboard, screen-reader, axe, forced-colours and real-zoom audits; spreadsheet-app CSV rendering; independent security review; educator validation, starter-content licence confirmation and brand clearance. **CD-SRS-001 per-ID mapping (CD-F01–F35, CD-N01–N14, CD-T01–T29) is BLOCKED** — that specification is not in the workspace and must not be invented; see `docs/TRACEABILITY.md`.
 
+**Owner tag-run status (30 Dec 2026, via GitHub API):** tag `v0.1.1` was pushed on `46e5ccc` and run `52767391244` built Windows and Linux successfully, but GitHub cancelled the queued macOS job (`macos-latest`, arm64) twice for capacity before assigning any runner, so the release step was skipped. The macOS matrix now uses `macos-15-intel`; tag `v0.1.1` must be moved to the new `main` commit (see `docs/RELEASE_HARDENING.md` §7) because no release was published from it. v0.1.0 is untouched.
+
 **Next owner actions:** commit the v0.1.1 workspace on `main` and push; push tag `v0.1.1`; watch **Actions → Build Cadence desktop apps**; confirm the release page lists all eight `Cadence-0.1.1-*` installers (including `macOS-x64.dmg`/`.zip`), both archives and both checksum files; then install-test on each OS. Exact PowerShell steps are in `docs/RELEASE_HARDENING.md` §7. v0.1.0 stays untouched. B09 remains preparation only — `docs/B09_VALIDATION_PACK.md`.
 
 ## Current state

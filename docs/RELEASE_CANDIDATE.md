@@ -9,7 +9,7 @@
 
 ### What v0.1.1 changes
 
-- Explicit sequential macOS builds (`dist:mac:x64` then `dist:mac:arm64`) to fix the likely host-architecture default that left v0.1.0 without Intel Mac assets.
+- Explicit sequential macOS builds (`dist:mac:x64` then `dist:mac:arm64`) to fix the likely host-architecture default that left v0.1.0 without Intel Mac assets. The macOS job now targets GitHub’s `macos-15-intel` runner pool: in the first tagged v0.1.1 runs the `macos-latest` arm64 job never received a runner and GitHub cancelled it after 15 minutes for capacity, so Windows and Linux built but the release step was skipped.
 - New release-integrity scripts: per-platform artifact verification before upload (`verify:desktop`), macOS `lipo` architecture check on macOS runners, tag/version guard in the release job, complete release-manifest verification (all 8 desktop assets + both archives + both checksum files) before publish, and 4 new unit tests.
 - Playwright Firefox project; new no-cross-origin-request, keyboard-only, 640 px reflow and Chromium PDF-print checks.
 - Version/metadata alignment; real desktop homepage; README live demo link, accurate v0.1.0 published status (no Intel macOS), explicit `releases/download/v0.1.1/...` links; reconciled docs plus `docs/RELEASE_HARDENING.md` and `docs/B09_VALIDATION_PACK.md`.

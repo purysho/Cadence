@@ -26,7 +26,10 @@ jobs:
             label: Windows
             command: dist:win
             smoke: npm run test:desktop
-          - os: macos-latest
+          # Intel macOS pool: GitHub's arm64 pool cancelled the v0.1.1 tag job while it was
+          # still queued ("not acquired by Runner ... capacity constraints"). dist:mac still
+          # builds --x64 then --arm64 explicitly, so both architectures are produced either way.
+          - os: macos-15-intel
             platform: macos
             label: macOS
             command: dist:mac
