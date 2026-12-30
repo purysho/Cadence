@@ -23,26 +23,49 @@ There are no accounts, servers, adverts, telemetry, recording, AI grading, autom
 
 Desktop installers are built on native GitHub runners by [`.github/workflows/desktop.yml`](.github/workflows/desktop.yml) and are **not included** in this repository. Prebuilt, signed or notarised installers are only provided when the release says so; unsigned builds may trigger SmartScreen or Gatekeeper warnings. Prefer the live demo/PWA if you do not want to run an unsigned desktop build.
 
-### v0.1.1 downloads — links activate when tag `v0.1.1` is published
+### v0.1.1 downloads — buttons activate when tag `v0.1.1` is published
 
-| Platform | Download | Also |
-| --- | --- | --- |
-| Windows x64 | [Setup .exe](../../releases/download/v0.1.1/Cadence-0.1.1-Windows-Setup.exe) | [Portable .exe](../../releases/download/v0.1.1/Cadence-0.1.1-Windows-Portable.exe) |
-| macOS Apple silicon (arm64) | [.dmg](../../releases/download/v0.1.1/Cadence-0.1.1-macOS-arm64.dmg) | [.zip](../../releases/download/v0.1.1/Cadence-0.1.1-macOS-arm64.zip) |
-| macOS 64-bit Intel (x64) | [.dmg](../../releases/download/v0.1.1/Cadence-0.1.1-macOS-x64.dmg) | [.zip](../../releases/download/v0.1.1/Cadence-0.1.1-macOS-x64.zip) |
-| Linux x64 | [AppImage](../../releases/download/v0.1.1/Cadence-0.1.1-Linux-x86_64.AppImage) | [.deb](../../releases/download/v0.1.1/Cadence-0.1.1-Linux-amd64.deb) |
-| Archives and checksums | [SHA256SUMS-desktop.txt](../../releases/download/v0.1.1/SHA256SUMS-desktop.txt) | [source ZIP](../../releases/download/v0.1.1/Cadence-v0.1.1-source.zip) · [web ZIP](../../releases/download/v0.1.1/Cadence-v0.1.1-web.zip) · [SHA256SUMS.txt](../../releases/download/v0.1.1/SHA256SUMS.txt) |
+**Windows x64**
 
-**Until `v0.1.1` is published, these links return “Not Found”; that is expected.** The v0.1.1 archives and checksum text are prepared locally and are rebuilt and verified in the tag workflow before publication. Every v0.1.1 desktop build must pass the per-platform artifact check, and the release job refuses to publish unless all eight desktop assets, both archives and both checksum files are present and match.
+[![Download Cadence 0.1.1 for Windows x64 — Setup](https://img.shields.io/static/v1?label=Download&message=Windows%20x64%20Setup&color=0078D4&style=for-the-badge&logo=windows&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.1/Cadence-0.1.1-Windows-Setup.exe)
+[![Download Cadence 0.1.1 for Windows x64 — Portable](https://img.shields.io/static/v1?label=Portable&message=Windows%20x64&color=0078D4&style=for-the-badge&logo=windows&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.1/Cadence-0.1.1-Windows-Portable.exe)
+
+**macOS Apple silicon (arm64)**
+
+[![Download Cadence 0.1.1 for macOS Apple silicon — DMG](https://img.shields.io/static/v1?label=Download&message=macOS%20Apple%20silicon%20DMG&color=333333&style=for-the-badge&logo=apple&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.1/Cadence-0.1.1-macOS-arm64.dmg)
+[![Download Cadence 0.1.1 for macOS Apple silicon — ZIP](https://img.shields.io/static/v1?label=ZIP&message=macOS%20Apple%20silicon&color=333333&style=for-the-badge&logo=apple&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.1/Cadence-0.1.1-macOS-arm64.zip)
+
+**macOS 64-bit Intel (x64)**
+
+[![Download Cadence 0.1.1 for macOS Intel — DMG](https://img.shields.io/static/v1?label=Download&message=macOS%20Intel%20x64%20DMG&color=333333&style=for-the-badge&logo=apple&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.1/Cadence-0.1.1-macOS-x64.dmg)
+[![Download Cadence 0.1.1 for macOS Intel — ZIP](https://img.shields.io/static/v1?label=ZIP&message=macOS%20Intel%20x64&color=333333&style=for-the-badge&logo=apple&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.1/Cadence-0.1.1-macOS-x64.zip)
+
+**Linux x64**
+
+[![Download Cadence 0.1.1 for Linux x64 — AppImage](https://img.shields.io/static/v1?label=Download&message=Linux%20x64%20AppImage&color=FCC624&style=for-the-badge&logo=linux&logoColor=black)](https://github.com/purysho/Cadence/releases/download/v0.1.1/Cadence-0.1.1-Linux-x86_64.AppImage)
+[![Download Cadence 0.1.1 for Linux x64 — .deb](https://img.shields.io/static/v1?label=.deb&message=Linux%20x64&color=FCC624&style=for-the-badge&logo=linux&logoColor=black)](https://github.com/purysho/Cadence/releases/download/v0.1.1/Cadence-0.1.1-Linux-amd64.deb)
+
+**Archives and checksums**
+
+[![Cadence v0.1.1 source ZIP](https://img.shields.io/static/v1?label=Source%20ZIP&message=v0.1.1&color=6E5494&style=for-the-badge&logo=github&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.1/Cadence-v0.1.1-source.zip)
+[![Cadence v0.1.1 web build ZIP](https://img.shields.io/static/v1?label=Web%20build%20ZIP&message=v0.1.1&color=0B7285&style=for-the-badge&logo=html5&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.1/Cadence-v0.1.1-web.zip)
+[![Cadence v0.1.1 desktop checksums](https://img.shields.io/static/v1?label=Checksums&message=Desktop%20SHA256SUMS&color=555555&style=for-the-badge)](https://github.com/purysho/Cadence/releases/download/v0.1.1/SHA256SUMS-desktop.txt)
+[![Cadence v0.1.1 archive checksums](https://img.shields.io/static/v1?label=Checksums&message=Archive%20SHA256SUMS&color=555555&style=for-the-badge)](https://github.com/purysho/Cadence/releases/download/v0.1.1/SHA256SUMS.txt)
+
+**Until `v0.1.1` is published, these buttons return “Not Found”; that is expected.** The v0.1.1 archives and checksum text are prepared locally and are rebuilt and verified in the tag workflow before publication. Every v0.1.1 desktop build must pass the per-platform artifact check, and the release job refuses to publish unless all eight desktop assets, both archives and both checksum files are present and match. The buttons are static [shields.io](https://shields.io) badge images rendered by GitHub on this page only — the Cadence app itself makes no external requests.
 
 ### Currently published: v0.1.0
 
-| Platform | Published downloads |
-| --- | --- |
-| Windows x64 | [Setup .exe](../../releases/download/v0.1.0/Cadence-0.1.0-Windows-Setup.exe) · [Portable .exe](../../releases/download/v0.1.0/Cadence-0.1.0-Windows-Portable.exe) |
-| macOS Apple silicon (arm64) | [.dmg](../../releases/download/v0.1.0/Cadence-0.1.0-macOS-arm64.dmg) · [.zip](../../releases/download/v0.1.0/Cadence-0.1.0-macOS-arm64.zip) |
-| Linux x64 | [AppImage](../../releases/download/v0.1.0/Cadence-0.1.0-Linux-x86_64.AppImage) · [.deb](../../releases/download/v0.1.0/Cadence-0.1.0-Linux-amd64.deb) |
-| Archives and checksums | [source ZIP](../../releases/download/v0.1.0/Cadence-v0.1.0-source.zip) · [web ZIP](../../releases/download/v0.1.0/Cadence-v0.1.0-web.zip) · [SHA256SUMS-desktop.txt](../../releases/download/v0.1.0/SHA256SUMS-desktop.txt) · [SHA256SUMS.txt](../../releases/download/v0.1.0/SHA256SUMS.txt) |
+[![Download Cadence 0.1.0 for Windows x64 — Setup](https://img.shields.io/static/v1?label=v0.1.0&message=Windows%20x64%20Setup&color=6E7781&style=for-the-badge&logo=windows&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.0/Cadence-0.1.0-Windows-Setup.exe)
+[![Download Cadence 0.1.0 for Windows x64 — Portable](https://img.shields.io/static/v1?label=v0.1.0&message=Windows%20x64%20Portable&color=6E7781&style=for-the-badge&logo=windows&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.0/Cadence-0.1.0-Windows-Portable.exe)
+[![Download Cadence 0.1.0 for macOS Apple silicon — DMG](https://img.shields.io/static/v1?label=v0.1.0&message=macOS%20arm64%20DMG&color=6E7781&style=for-the-badge&logo=apple&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.0/Cadence-0.1.0-macOS-arm64.dmg)
+[![Download Cadence 0.1.0 for macOS Apple silicon — ZIP](https://img.shields.io/static/v1?label=v0.1.0&message=macOS%20arm64%20ZIP&color=6E7781&style=for-the-badge&logo=apple&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.0/Cadence-0.1.0-macOS-arm64.zip)
+[![Download Cadence 0.1.0 for Linux x64 — AppImage](https://img.shields.io/static/v1?label=v0.1.0&message=Linux%20x64%20AppImage&color=6E7781&style=for-the-badge&logo=linux&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.0/Cadence-0.1.0-Linux-x86_64.AppImage)
+[![Download Cadence 0.1.0 for Linux x64 — .deb](https://img.shields.io/static/v1?label=v0.1.0&message=Linux%20x64%20.deb&color=6E7781&style=for-the-badge&logo=linux&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.0/Cadence-0.1.0-Linux-amd64.deb)
+[![Cadence v0.1.0 source ZIP](https://img.shields.io/static/v1?label=v0.1.0&message=Source%20ZIP&color=6E7781&style=for-the-badge&logo=github&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.0/Cadence-v0.1.0-source.zip)
+[![Cadence v0.1.0 web build ZIP](https://img.shields.io/static/v1?label=v0.1.0&message=Web%20build%20ZIP&color=6E7781&style=for-the-badge&logo=html5&logoColor=white)](https://github.com/purysho/Cadence/releases/download/v0.1.0/Cadence-v0.1.0-web.zip)
+[![Cadence v0.1.0 desktop checksums](https://img.shields.io/static/v1?label=v0.1.0&message=Desktop%20SHA256SUMS&color=6E7781&style=for-the-badge)](https://github.com/purysho/Cadence/releases/download/v0.1.0/SHA256SUMS-desktop.txt)
+[![Cadence v0.1.0 archive checksums](https://img.shields.io/static/v1?label=v0.1.0&message=Archive%20SHA256SUMS&color=6E7781&style=for-the-badge)](https://github.com/purysho/Cadence/releases/download/v0.1.0/SHA256SUMS.txt)
 
 **No macOS Intel (x64) build exists in v0.1.0.** If you have a 64-bit Intel Mac, use the live demo/PWA for now, build from source, or wait for v0.1.1; the arm64 build is for Apple silicon only. The v0.1.0 release and tag stay immutable. See [docs/RELEASE_HARDENING.md](docs/RELEASE_HARDENING.md) for the verified state of both versions.
 

@@ -105,6 +105,14 @@ const downloadLinks = [...readme.matchAll(/\]\(([^)\s]*releases\/download\/[^)\s
 check(downloadLinks.length >= 4, "README download links target tagged release assets");
 check(downloadLinks.every((link) => link.includes(`/releases/download/v${VERSION}/`) || link.includes("/releases/download/v0.1.0/")), "every README download link uses an explicit tag (v0.1.1 or published v0.1.0)");
 check(downloadLinks.filter((link) => link.includes("/releases/download/")).length >= 8, "README links the current and published release assets explicitly");
+const badgeButtons = [...readme.matchAll(/\[!\[[^\]]*\]\(https:\/\/img\.shields\.io\/static\/v1\?[^)]*style=for-the-badge[^)]*\)\]\((https:\/\/github\.com\/purysho\/Cadence\/releases\/download\/[^)]+)\)/g)].map((match) => match[1]);
+check(badgeButtons.length >= 22, "README presents every download as a badge button");
+for (const asset of [`Cadence-${VERSION}-Windows-Setup.exe`, `Cadence-${VERSION}-Windows-Portable.exe`, `Cadence-${VERSION}-macOS-arm64.dmg`, `Cadence-${VERSION}-macOS-arm64.zip`, `Cadence-${VERSION}-macOS-x64.dmg`, `Cadence-${VERSION}-macOS-x64.zip`, `Cadence-${VERSION}-Linux-x86_64.AppImage`, `Cadence-${VERSION}-Linux-amd64.deb`, `Cadence-v${VERSION}-source.zip`, `Cadence-v${VERSION}-web.zip`, "SHA256SUMS-desktop.txt", "SHA256SUMS.txt"]) {
+  check(badgeButtons.some((link) => link.endsWith(asset)), `README has a badge button for ${asset}`);
+}
+for (const asset of ["Cadence-0.1.0-Windows-Setup.exe", "Cadence-0.1.0-macOS-arm64.dmg", "Cadence-0.1.0-Linux-amd64.deb"]) {
+  check(badgeButtons.some((link) => link.endsWith(asset)), `README has a published v0.1.0 badge button for ${asset}`);
+}
 check(!/href="docs\/INSTALL\.md#/.test(readme), "README desktop buttons do not open installation instructions");
 for (const asset of [`Cadence-${VERSION}-Windows-Setup.exe`, `Cadence-${VERSION}-Windows-Portable.exe`, `Cadence-${VERSION}-macOS-arm64.dmg`, `Cadence-${VERSION}-macOS-x64.dmg`, `Cadence-${VERSION}-Linux-x86_64.AppImage`, `Cadence-${VERSION}-Linux-amd64.deb`]) {
   check(downloadLinks.some((link) => link.endsWith(asset)), `README download links include ${asset}`);
