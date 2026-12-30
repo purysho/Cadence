@@ -9,14 +9,16 @@ const passes = [];
 const check = (ok, label) => (ok ? passes : failures).push(`${ok ? "PASS" : "FAIL"} ${label}`);
 const text = (rel) => existsSync(resolve(root, rel)) ? readFileSync(resolve(root, rel), "utf8") : "";
 
-check(pkg.version === "0.1.0", "package version is 0.1.0");
+const VERSION = pkg.version;
+check(VERSION === "0.1.1", "package version is 0.1.1");
+check(pkg.homepage === "https://purysho.github.io/Cadence/", "package homepage is the live Cadence site");
 check(pkg.license === "MIT", "package declares MIT licence");
 check(pkg.engines?.node === ">=22 <25", "Node engine range is documented");
 check(existsSync(resolve(root, "package-lock.json")), "package-lock.json is committed for reproducible installs");
-for (const script of ["typecheck", "test", "test:e2e", "build", "package", "verify:artifacts", "check:release", "capture:screenshots", "desktop:install", "desktop:start", "desktop:dist", "test:desktop"]) {
+for (const script of ["typecheck", "test", "test:e2e", "build", "package", "verify:artifacts", "verify:desktop", "verify:release-manifest", "check:release", "capture:screenshots", "desktop:install", "desktop:start", "desktop:dist", "test:desktop"]) {
   check(Boolean(pkg.scripts?.[script]), `package script ${script} exists`);
 }
-for (const file of ["index.html", "public/manifest.webmanifest", "public/icons/icon.svg", "public/icons/icon-192.png", "public/icons/icon-512.png", "public/.nojekyll", "scripts/generate-sw.mjs", "scripts/generate-icons.mjs", "public/sw.js"]) {
+for (const file of ["index.html", "public/manifest.webmanifest", "public/icons/icon.svg", "public/icons/icon-192.png", "public/icons/icon-512.png", "public/.nojekyll", "scripts/generate-sw.mjs", "scripts/generate-icons.mjs", "scripts/release-assets.mjs", "scripts/verify-desktop-build.mjs", "scripts/verify-release-manifest.mjs", "tests/unit/release-manifest.test.ts", "docs/RELEASE_HARDENING.md", "docs/B09_VALIDATION_PACK.md", "public/sw.js"]) {
   check(existsSync(resolve(root, file)), `${file} exists`);
 }
 const index = text("index.html");
@@ -36,10 +38,19 @@ check(readme.includes("docs/hero-banner.svg"), "README displays the hero banner"
 for (const n of ["01-home", "02-workbench", "04-review", "05-data", "06-help", "08-mobile-workbench"]) {
   check(readme.includes(`docs/screenshots/${n}.png`), `README displays screenshot ${n}`);
 }
-for (const term of ["Windows", "macOS", "Linux", "GitHub Desktop", "SHA256SUMS.txt", "technical preview", "not included", "PWA"]) {
+for (const term of ["Windows", "macOS", "Linux", "GitHub Desktop", "SHA256SUMS.txt", "technical preview", "not included", "PWA", "Firefox", "64-bit Intel Mac", "Apple silicon"]) {
   check(readme.toLowerCase().includes(term.toLowerCase()), `README explains ${term}`);
 }
-for (const doc of ["docs/HELP.md", "docs/PRIVACY.md", "docs/ACCESSIBILITY.md", "docs/CONTENT_REVIEW.md", "docs/ASSESSMENT_LIMITS.md", "docs/INSTALL.md", "docs/TRACEABILITY.md", "docs/RELEASE_CANDIDATE.md", "docs/adr/0001-local-first-architecture.md", "LICENSE", "CHANGELOG.md", "HANDOFF.md", ".github/workflows/pages.yml", ".github/workflows/desktop.yml"]) {
+check(readme.includes("https://purysho.github.io/Cadence/"), "README links the live Cadence demo");
+check(readme.includes("Open Cadence — live demo") || readme.includes("Open Cadence - live demo"), "README has a prominent live demo link");
+check(!readme.includes("releases/latest/download"), "README download links do not use the ambiguous latest-release path");
+for (const asset of [`Cadence-${VERSION}-Windows-Setup.exe`, `Cadence-${VERSION}-macOS-arm64.dmg`, `Cadence-${VERSION}-macOS-x64.dmg`, `Cadence-${VERSION}-Linux-x86_64.AppImage`, `SHA256SUMS-desktop.txt`]) {
+  check(readme.includes(`releases/download/v${VERSION}/${asset}`), `README links tagged release asset ${asset}`);
+}
+check(readme.includes("v0.1.0") && readme.includes("does not include a 64-bit Intel Mac"), "README states v0.1.0 lacks an Intel macOS build");
+check(readme.includes("v0.1.1") && /prepared|not yet published|once .*v0\.1\.1/i.test(readme), "README explains v0.1.1 is not yet published");
+check(!readme.includes("cadence.invalid"), "README contains no placeholder metadata domains");
+for (const doc of ["docs/HELP.md", "docs/PRIVACY.md", "docs/ACCESSIBILITY.md", "docs/CONTENT_REVIEW.md", "docs/ASSESSMENT_LIMITS.md", "docs/INSTALL.md", "docs/TRACEABILITY.md", "docs/RELEASE_CANDIDATE.md", "docs/RELEASE_HARDENING.md", "docs/B09_VALIDATION_PACK.md", "docs/adr/0001-local-first-architecture.md", "LICENSE", "CHANGELOG.md", "HANDOFF.md", ".github/workflows/pages.yml", ".github/workflows/desktop.yml"]) {
   check(existsSync(resolve(root, doc)) && statSync(resolve(root, doc)).size > 120, `${doc} exists and is not a stub`);
 }
 
@@ -51,7 +62,19 @@ const desktopPkg = JSON.parse(text("desktop/package.json") || "{}");
 check(desktopPkg.version === pkg.version, "desktop version matches the root package version");
 check(desktopPkg.private === true, "desktop package is marked private");
 check(desktopPkg.main === "main.cjs", "desktop package entry is main.cjs");
+check(desktopPkg.homepage === "https://purysho.github.io/Cadence/", "desktop package homepage is the live Cadence site");
+check(!String(desktopPkg.homepage ?? "").includes(".invalid"), "desktop package homepage is not a placeholder");
+check(Boolean(desktopPkg.scripts?.["dist:mac:x64"]) && desktopPkg.scripts["dist:mac:x64"].includes("--x64"), "desktop package builds macOS x64 explicitly");
+check(Boolean(desktopPkg.scripts?.["dist:mac:arm64"]) && desktopPkg.scripts["dist:mac:arm64"].includes("--arm64"), "desktop package builds macOS arm64 explicitly");
+check(String(desktopPkg.scripts?.["dist:mac"] ?? "").includes("dist:mac:x64") && String(desktopPkg.scripts?.["dist:mac"] ?? "").includes("dist:mac:arm64"), "desktop dist:mac runs both macOS architectures in sequence");
+check(String(desktopPkg.build?.linux?.maintainer ?? "").includes("maintainers@cadence.invalid"), "Linux deb maintainer placeholder is retained verbatim for the build");
 check(Boolean(desktopPkg.devDependencies?.electron) && Boolean(desktopPkg.devDependencies?.["electron-builder"]), "desktop Electron and electron-builder versions are pinned");
+const rootLock = JSON.parse(text("package-lock.json") || "{}");
+const desktopLock = JSON.parse(text("desktop/package-lock.json") || "{}");
+check(rootLock.version === VERSION && rootLock.packages?.[""]?.version === VERSION, "root package-lock version matches package.json");
+check(desktopLock.version === VERSION && desktopLock.packages?.[""]?.version === VERSION, "desktop package-lock version matches package.json");
+check(text("desktop/preload.cjs").includes(`"${VERSION}"`), "desktop preload fallback version matches package.json");
+check(text("src/domain/types.ts").includes(`APP_VERSION = "${VERSION}"`), "in-app version equals package.json");
 check(desktopPkg.build?.extraResources?.some((entry) => entry.from === "../dist" && entry.to === "web"), "desktop build packages dist/ as its bundled web root");
 const winTargetConfig = JSON.stringify(desktopPkg.build?.win?.target ?? []);
 check(winTargetConfig.includes('"nsis"') && winTargetConfig.includes('"portable"'), "desktop build configures Windows installer and portable targets");
@@ -78,19 +101,25 @@ const preload = text("desktop/preload.cjs");
 check(preload.includes("contextBridge.exposeInMainWorld") && preload.includes("cadenceDesktop"), "desktop preload exposes the minimal cadenceDesktop bridge");
 check(!preload.includes("ipcRenderer") && !preload.includes("require(\"node:fs") && !preload.includes("require(\"electron\").ipcRenderer"), "desktop preload exposes no IPC or filesystem capability");
 
-const downloadLinks = [...readme.matchAll(/href="([^"]*releases\/latest\/download\/[^"]+)"/g)].map((match) => match[1]);
-check(downloadLinks.length >= 3, "README desktop download buttons target release assets");
-check(!/href="docs\/INSTALL\.md#/.test(readme), "README desktop buttons no longer open installation instructions");
-for (const asset of [`Cadence-${pkg.version}-Windows-Setup.exe`, `Cadence-${pkg.version}-macOS-arm64.dmg`, `Cadence-${pkg.version}-Linux-x86_64.AppImage`]) {
-  check(downloadLinks.some((link) => link.endsWith(asset)), `README download buttons include ${asset}`);
+const downloadLinks = [...readme.matchAll(/\]\(([^)\s]*releases\/download\/[^)\s]+)\)/g)].map((match) => match[1]);
+check(downloadLinks.length >= 4, "README download links target tagged release assets");
+check(downloadLinks.every((link) => link.includes(`/releases/download/v${VERSION}/`) || link.includes("/releases/download/v0.1.0/")), "every README download link uses an explicit tag (v0.1.1 or published v0.1.0)");
+check(downloadLinks.filter((link) => link.includes("/releases/download/")).length >= 8, "README links the current and published release assets explicitly");
+check(!/href="docs\/INSTALL\.md#/.test(readme), "README desktop buttons do not open installation instructions");
+for (const asset of [`Cadence-${VERSION}-Windows-Setup.exe`, `Cadence-${VERSION}-Windows-Portable.exe`, `Cadence-${VERSION}-macOS-arm64.dmg`, `Cadence-${VERSION}-macOS-x64.dmg`, `Cadence-${VERSION}-Linux-x86_64.AppImage`, `Cadence-${VERSION}-Linux-amd64.deb`]) {
+  check(downloadLinks.some((link) => link.endsWith(asset)), `README download links include ${asset}`);
 }
 check(readme.includes("## Desktop apps") && readme.includes("SHA256SUMS-desktop.txt"), "README documents desktop apps and their checksum file");
 const installDoc = text("docs/INSTALL.md");
 check(installDoc.includes("## Desktop apps") && installDoc.includes("SHA256SUMS-desktop.txt"), "installation guide covers desktop packages and checksums");
+check(installDoc.includes(`Cadence-${VERSION}-macOS-x64.dmg`), "installation guide lists the Intel macOS asset for the new version");
+check(installDoc.includes("v0.1.0"), "installation guide states the current published release accurately");
 const workflow = text(".github/workflows/desktop.yml");
-for (const term of ["windows-latest", "macos-latest", "ubuntu-latest", "dist:win", "dist:mac", "dist:linux", "node desktop/node_modules/electron/install.js", "xvfb-run -a npm run test:desktop", "CADENCE_SMOKE_NO_SANDBOX", "Configure optional code signing", "SHA256SUMS-desktop.txt", "release/SHA256SUMS.txt", "binutils", "refs/tags/v", "softprops/action-gh-release"]) {
+for (const term of ["windows-latest", "macos-latest", "ubuntu-latest", "dist:win", "dist:mac", "dist:linux", "node desktop/node_modules/electron/install.js", "xvfb-run -a npm run test:desktop", "CADENCE_SMOKE_NO_SANDBOX", "Configure optional code signing", "SHA256SUMS-desktop.txt", "release/SHA256SUMS.txt", "binutils", "refs/tags/v", "softprops/action-gh-release", "verify-desktop-build.mjs", "verify:release-manifest", "Verify release tag matches package version", "Verify required desktop artifacts", "Verify complete release manifest before publishing"]) {
   check(workflow.includes(term), `desktop workflow includes ${term}`);
 }
+check(workflow.indexOf("Verify required desktop artifacts") < workflow.indexOf("Upload desktop installers"), "desktop workflow verifies build output before uploading");
+check(workflow.indexOf("Verify complete release manifest before publishing") < workflow.indexOf("softprops/action-gh-release"), "desktop workflow verifies the full manifest before publishing");
 check(!/^\s*(?:CSC_LINK|CSC_KEY_PASSWORD|APPLE_ID|APPLE_APP_SPECIFIC_PASSWORD|APPLE_TEAM_ID|WIN_CSC_LINK|WIN_CSC_KEY_PASSWORD):\s*\$\{\{\s*secrets\./m.test(workflow), "desktop workflow does not pass empty signing secrets directly to electron-builder");
 const smoke = text("scripts/smoke-desktop.mjs");
 check(smoke.includes("CADENCE_SMOKE_NO_SANDBOX") && smoke.includes("--no-sandbox"), "desktop smoke supports the Linux CI no-sandbox flag");

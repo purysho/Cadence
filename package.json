@@ -1,9 +1,10 @@
 {
   "name": "purysho-cadence",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Cadence — a free, local-first live assessment workbench for teacher-entered criterion marks.",
+  "homepage": "https://purysho.github.io/Cadence/",
   "license": "MIT",
   "engines": {
     "node": ">=22 <25"
@@ -19,6 +20,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "verify:artifacts": "node scripts/verify-artifacts.mjs",
+    "verify:desktop": "node scripts/verify-desktop-build.mjs",
+    "verify:release-manifest": "node scripts/verify-release-manifest.mjs",
     "check:release": "node scripts/check-release.mjs",
     "package": "node scripts/package-release.mjs",
     "capture:screenshots": "node scripts/capture-screenshots.mjs",

@@ -1,6 +1,6 @@
 # Accessibility statement
 
-Cadence aims to be usable by teachers with a range of access needs in busy classrooms. This statement describes measures implemented in version 0.1.0 and, just as importantly, what has **not** yet been verified. It is not a claim of conformance with WCAG 2.2.
+Cadence aims to be usable by teachers with a range of access needs in busy classrooms. This statement describes measures implemented in version 0.1.1 and, just as importantly, what has **not** yet been verified. It is not a claim of conformance with WCAG 2.2.
 
 ## Measures implemented
 
@@ -17,9 +17,9 @@ Cadence aims to be usable by teachers with a range of access needs in busy class
 
 ## Known limitations and unverified areas
 
-- **No formal audit:** an automated accessibility audit (for example axe), a manual WCAG 2.2 AA checklist and a documented keyboard-only audit have **not** been run for this release candidate.
+- **No formal audit:** an automated accessibility audit (for example axe), a manual WCAG 2.2 AA checklist and a documented manual keyboard-only audit have **not** been run for this release candidate.
 - **No screen-reader verification:** VoiceOver, NVDA, JAWS and TalkBack sessions have **not** been run. Live-region behaviour and the tab/dialog semantics are designed for assistive technology but remain unverified with real users.
-- **Single-browser automation:** Playwright end-to-end tests run in Chromium desktop. Firefox, Safari/WebKit, mobile browser automation, high-contrast/forced-colours mode and 200%/400% zoom reflow have not been tested.
+- **Automated browser coverage, not a manual audit:** Playwright end-to-end tests run in Chromium and Firefox desktop and include a scripted keyboard-only check (skip link is first focusable, dialog focus moves inside, `Escape` closes and restores focus, `ArrowUp` and `Delete` act on the selected criterion) and a 640 px wide viewport check for horizontal overflow on Home, Help and Data, described as a 200% zoom equivalent. These are automated assertions on three pages, not a 200%/400% browser-zoom audit; Safari/WebKit, mobile browser automation and high-contrast/forced-colours mode have not been tested. The Chromium-only print/PDF check renders the student report to PDF and confirms a real PDF file; it does not assess tagged-PDF or screen-reader reading order.
 - **Drag, pointer and touch:** the app avoids essential drag-only interactions, but touch and stylus use have not been manually tested on physical devices.
 - **Colour contrast:** the palette was chosen for contrast, but no third-party contrast audit or full measurement of every hover, disabled and muted-text combination is recorded. Some small muted text or disabled controls may fall below AA contrast at small sizes.
 - **Generated reports:** student and blank-sheet HTML reports use semantic headings, lists and print styles without scripts or remote assets. Their printed and PDF accessibility, reading order in screen readers, and school-specific accessibility adjustments have not been verified.
@@ -37,9 +37,12 @@ Cadence aims to be usable by teachers with a range of access needs in busy class
 | Area | Status |
 | --- | --- |
 | Semantic structure, labelled controls, focus styles, reduced-motion CSS | Implemented in source |
-| Keyboard marking shortcuts and dialog focus management | Implemented in source; basic operation exercised by browser flows |
+| Keyboard marking shortcuts and dialog focus management | Implemented in source; scripted keyboard-only Playwright checks PASS in Chromium and Firefox (skip link, dialog focus/Escape/focus restore, ArrowUp/Delete) — manual audit still NOT RUN |
+| Chromium and Firefox desktop end-to-end flows | PASS — 12 tests across both projects, 11 passed, 1 skipped (Firefox offline service-worker reload NOT RUN) |
+| 640 px (200% zoom equivalent) horizontal-overflow check on Home, Help and Data | PASS in Chromium and Firefox (automated, three pages only) |
 | Automated axe or similar audit | NOT RUN |
 | Manual keyboard-only end-to-end audit | NOT RUN |
 | NVDA / JAWS / VoiceOver / TalkBack test | NOT RUN |
-| Forced-colours and zoom/reflow audit | NOT RUN |
+| Forced-colours audit and real browser-zoom audit | NOT RUN |
 | Native screen-reader user testing | NOT RUN |
+| Chromium print-to-PDF output of the student report | PASS (real PDF produced; tagged-PDF/reading order NOT RUN) |

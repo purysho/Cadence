@@ -1,4 +1,67 @@
-# Release candidate notes — Cadence v0.1.0
+# Release candidate notes — Cadence v0.1.1 (prepared) and published v0.1.0
+
+## v0.1.1 hardening disposition — current
+
+**Status:** technical-preview patch **prepared locally, not yet published**; not a stable or validated assessment product. v0.1.0 remains the published release and is immutable.
+**Version:** 0.1.1 (root, desktop, locks, preload fallback, in-app constant, Help, hero). **Schema version:** 1. **Scoring policy:** `cd-score-v1` (unchanged).
+**Baseline:** `main` at `c61def1df1c30ea7ebdcc3d69ec0ab6b82410fd1`; tag/Release `v0.1.0` published 30 December 2026 with 10 assets and **no macOS Intel x64 build**. Live web app: <https://purysho.github.io/Cadence/>.
+**Licence:** MIT for source and original documentation; starter rubric content licence remains pending owner confirmation.
+
+### What v0.1.1 changes
+
+- Explicit sequential macOS builds (`dist:mac:x64` then `dist:mac:arm64`) to fix the likely host-architecture default that left v0.1.0 without Intel Mac assets.
+- New release-integrity scripts: per-platform artifact verification before upload (`verify:desktop`), macOS `lipo` architecture check on macOS runners, tag/version guard in the release job, complete release-manifest verification (all 8 desktop assets + both archives + both checksum files) before publish, and 4 new unit tests.
+- Playwright Firefox project; new no-cross-origin-request, keyboard-only, 640 px reflow and Chromium PDF-print checks.
+- Version/metadata alignment; real desktop homepage; README live demo link, accurate v0.1.0 published status (no Intel macOS), explicit `releases/download/v0.1.1/...` links; reconciled docs plus `docs/RELEASE_HARDENING.md` and `docs/B09_VALIDATION_PACK.md`.
+
+### v0.1.1 verification evidence (observed in the Linux workspace, Node 24.24.0)
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| `npm run typecheck` | PASS | Strict `tsc -b --pretty false`, no diagnostics. |
+| `npm test` | PASS | 7 files, 81 tests: scoring 32, roster/CSV 11, session transitions 13, rubric properties 4, reports/backup 8, repository integration 9, release manifest/build verification 4. |
+| `npm run build` | PASS | Vite emits bundle; `generate-sw.mjs` writes `dist/sw.js` (9 precached URLs). Non-fatal mixed-import note for `src/domain/transitions.ts` remains. |
+| `npm run test:e2e` | PASS (1 skipped) | Chromium + Firefox desktop, 12 tests: 11 passed, 1 skipped. Chromium 6/6 (including report print-to-PDF and offline reload); Firefox 5 passed, 1 skipped (offline service-worker reload NOT RUN). |
+| `npm run test:desktop` | PASS (Linux/Xvfb) | `CADENCE_SMOKE_NO_SANDBOX=1 xvfb-run -a npm run test:desktop`: secure `cadence://app` origin, no Node exposure, menu navigation, install status, IndexedDB persisted across relaunch. |
+| `npm run package` | PASS | Rebuilt `release/Cadence-v0.1.1-source.zip`, `release/Cadence-v0.1.1-web.zip`, `release/SHA256SUMS.txt` after the final documentation edits. Exact hashes are in `release/SHA256SUMS.txt`. |
+| `npm run verify:artifacts` | PASS | Checksums, ZIP CRCs/decompression, source/web membership and exclusions, authors/scripts/docs presence, manifest icons, service-worker precache, hero and PNG signatures verified on the final tree. |
+| `npm run check:release` | PASS | Version/lockfile alignment, release scripts, desktop homepage and per-architecture scripts, README live demo/explicit v0.1.1 links/no placeholder domains, workflow guards and ordering, no-network rules, docs and nested artifact verification pass. |
+| Tagged `v0.1.1` GitHub workflow | **NOT RUN** | Requires the owner to commit/push and push tag `v0.1.1`; this workspace has not published anything. |
+
+### v0.1.1 release gates
+
+| Gate | Status | Consequence |
+| --- | --- | --- |
+| Code, unit/integration tests, build, packaging and artifact/release checks | PASS (local) | Patch is ready for owner review and tag. |
+| Chromium and Firefox desktop browser flows | PASS (1 skipped) | Offline service-worker reload verified in Chromium only; Firefox offline NOT RUN. |
+| Desktop shell smoke on Linux | PASS | Isolation, origin, menu, install status and relaunch persistence verified for v0.1.1. |
+| macOS Intel x64 artifact fix | PASS (unit tests); tagged CI **NOT RUN** | Do not claim v0.1.1 ships Intel macOS until the `v0.1.1` release actually lists `Cadence-0.1.1-macOS-x64.dmg` and `.zip`. |
+| Installed-package launch/install/update/uninstall on Windows/macOS/Linux | **NOT RUN** | CI build+smoke is not an installed-binary test. |
+| Code signing / macOS notarisation | **NOT RUN** | Unsigned unless owner configures secrets; do not describe as signed. |
+| Educator review of CD-R001–R003, inclusion/bias review, CC0-1.0 confirmation | **NOT RUN** | Starter rubrics remain `draft_review_pending`; see `B09_VALIDATION_PACK.md`. |
+| Branding/name clearance, public contact for `.deb` maintainer, launch approval | **NOT RUN** | Linux `.deb` maintainer placeholder remains; no new public communication. |
+| Safari/WebKit, mobile, physical devices, manual keyboard/screen-reader/axe/forced-colours/zoom audits | **NOT RUN** | Technical preview only. |
+| CD-SRS-001 per-ID reconciliation (`CD-F/N/T`) | **BLOCKED** | Specification absent from workspace; must not be invented. |
+
+### v0.1.1 artifacts
+
+| Artifact | Contents |
+| --- | --- |
+| `release/Cadence-v0.1.1-source.zip` | Full source tree, tests, scripts, docs, screenshots, workflows and `desktop/*`; excludes `node_modules` (including `desktop/node_modules`), `dist`, `release`, test output, artifacts and `.git`. |
+| `release/Cadence-v0.1.1-web.zip` | Built `dist` only: `index.html`, `assets/*`, `sw.js`, `manifest.webmanifest`, icons and `.nojekyll`; excludes `CNAME`, desktop files and all source/tests. |
+| `release/SHA256SUMS.txt` | SHA-256 digests for both archives. |
+| Desktop release assets (built by workflow, not committed) | `Cadence-0.1.1-Windows-Setup.exe`, `-Windows-Portable.exe`, `-macOS-arm64.dmg`/`.zip`, `-macOS-x64.dmg`/`.zip`, `-Linux-x86_64.AppImage`, `-Linux-amd64.deb`, and `SHA256SUMS-desktop.txt`, attached with both archives and `SHA256SUMS.txt` only after manifest verification passes. |
+
+### Known limitations and next steps
+
+- The macOS x64 gap is fixed in the build pipeline and unit-tested, not yet confirmed by a tagged workflow run. Publish via tag `v0.1.1` following `docs/RELEASE_HARDENING.md` §7; never modify v0.1.0.
+- Linux `.deb` maintainer remains a documented build-only placeholder; real homepage is set.
+- No cloud sync, accounts, AI grading, recording or telemetry; local data is unencrypted; manual accessibility, cross-browser (Safari/WebKit), mobile and installer checks remain outstanding.
+- Promotion beyond technical preview still requires recorded educator/inclusion/bias review, content-licence confirmation, brand clearance and installed-package verification (including signing if desired).
+
+---
+
+## Historical record — v0.1.0 release candidate notes (superseded above)
 
 **Status:** technical preview release candidate, not a stable or validated assessment product.
 **Version:** 0.1.0. **Schema version:** 1. **Scoring policy:** `cd-score-v1`.

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { APP_VERSION } from "../domain/types";
 import { useApp } from "../ui/AppContext";
 import { Icon } from "../ui/Icon";
 
@@ -114,7 +115,7 @@ export function HelpPage({ query }: { query: URLSearchParams }) {
             {install.canInstall ? <button type="button" className="btn btn--primary" onClick={() => void install.promptInstall()}><Icon name="install" size={17} /> Install Cadence</button> : null}
             <h3>Windows, macOS and Linux desktop apps</h3>
             <ol>
-              <li>Download the package for your computer from the project’s Releases page: <code>Cadence-0.1.0-Windows-Setup.exe</code> (or the portable <code>.exe</code>), the macOS <code>.dmg</code> / <code>.zip</code>, or the Linux <code>.AppImage</code> / <code>.deb</code>.</li>
+              <li>Download the package for your computer from the project’s Releases page: <code>Cadence-{APP_VERSION}-Windows-Setup.exe</code> (or the portable <code>.exe</code>), the macOS Apple silicon or Intel <code>.dmg</code> / <code>.zip</code>, or the Linux x64 <code>.AppImage</code> / <code>.deb</code>.</li>
               <li>Check its SHA-256 value against the release’s <code>SHA256SUMS-desktop.txt</code> before running it.</li>
               <li>Install or launch the app. If the release is unsigned, Windows SmartScreen or macOS Gatekeeper may warn you; only continue if you trust the source and the checksum matches. Signed and notarised builds are only provided when the release says so.</li>
               <li>Each desktop app keeps records in its own local profile, separate from any browser-installed PWA. To move records, export a full backup from the old app and import it in the new one.</li>
@@ -146,7 +147,7 @@ export function HelpPage({ query }: { query: URLSearchParams }) {
             <span className="kicker">07 · What this preview does not claim</span>
             <h2>Limits of the technical preview</h2>
             <ul>
-              <li>Version 0.1.0 is a <strong>technical preview</strong>, not a validated examination or accreditation instrument. The starter rubrics are unvalidated drafts and must be reviewed by qualified educators before real assessment.</li>
+              <li>Version {APP_VERSION} is a <strong>technical preview</strong>, not a validated examination or accreditation instrument. The starter rubrics are unvalidated drafts and must be reviewed by qualified educators before real assessment.</li>
               <li>Cadence records professional judgements; it does not moderate them, guarantee comparability between markers, or replace school quality-assurance processes.</li>
               <li>There are no accounts, multi-device sync, automatic marking, AI feedback, audio recording, ranking or analysis beyond the documented exact totals.</li>
               <li>Reports are generic teacher-feedback sheets. Your school remains responsible for accessibility arrangements, data protection, retention and any statutory reporting format.</li>

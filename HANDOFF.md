@@ -1,9 +1,32 @@
 # Cadence handoff
 
-**Programme:** B00–B08 Cadence assessment workbench
-**Release:** v0.1.0 technical preview
+**Programme:** B00–B08 Cadence assessment workbench (with CD-RH-001 / B09 preparation)
+**Release:** v0.1.0 published; **v0.1.1 hardening prepared locally, not yet published**
 **Updated:** 30 December 2026
-**Workspace:** source, documentation and release ZIPs. Desktop installers are produced by GitHub Actions on native runners and are not committed to the repository. Nothing has been published externally, tagged or deployed by this workspace.
+**Workspace:** source, documentation and release ZIPs. v0.1.0 is published as a GitHub Release and tag (owner-published); v0.1.1 changes exist only in this workspace. Desktop installers are produced by GitHub Actions on native runners and are not committed to the repository.
+
+## v0.1.1 hardening update (CD-RH-001) — supersedes stale statements below
+
+**Baseline:** `main` at `c61def1df1c30ea7ebdcc3d69ec0ab6b82410fd1`; tag and Release `v0.1.0` published 30 December 2026; live web app <https://purysho.github.io/Cadence/>. The earlier "Current state", "Verification evidence", "Not run" and "Suggested next steps" sections below are the historical v0.1.0 record; where they say nothing has been published, run #1 is the latest run, or metadata uses placeholders, they are superseded by this section and `docs/RELEASE_HARDENING.md`.
+
+**Published v0.1.0 (confirmed via GitHub API):** 10 assets — Windows x64 Setup (121,607,058 B) and Portable (110,584,064 B); macOS arm64 DMG (120,362,012 B) and ZIP (116,956,587 B); Linux x64 AppImage (125,657,811 B) and `.deb` (123,540,182 B); source ZIP (1,883,401 B); web ZIP (146,270 B); `SHA256SUMS-desktop.txt` (589 B); `SHA256SUMS.txt` (181 B). **No macOS x64 asset exists**, so v0.1.0 is not an Apple-silicon-and-Intel release. Runs: tagged desktop `52715368884` PASS; manual desktop `52711783261` PASS; Pages `52696074344` PASS; older failed `52691918484` attempt 3 remains.
+
+**v0.1.1 local changes:** version 0.1.1 aligned everywhere; desktop homepage set to the live Pages URL (Linux `.deb` maintainer placeholder retained and documented as build-only); explicit `dist:mac:x64` and `dist:mac:arm64` scripts run in sequence by `dist:mac`; new `scripts/release-assets.mjs`, `scripts/verify-desktop-build.mjs` and `scripts/verify-release-manifest.mjs` with 4 new unit tests; workflow verifies per-platform artifacts before upload, checks tag equals package version, and verifies the complete manifest before publishing; Playwright adds a Firefox project plus no-cross-origin-request, keyboard-only, 640 px reflow and Chromium PDF-print checks; smoke test reads the desktop version dynamically; README/docs reconciled with live demo and explicit `releases/download/v0.1.1/...` links; `docs/RELEASE_HARDENING.md` and `docs/B09_VALIDATION_PACK.md` added; CHANGELOG, traceability and release-candidate notes updated.
+
+| Check (v0.1.1 workspace) | Status | Evidence |
+| --- | --- | --- |
+| `npm run typecheck` | PASS | Strict `tsc -b --pretty false`, no diagnostics. |
+| `npm test` | PASS | 7 files, 81 tests: scoring 32, roster/CSV 11, session transitions 13, rubric properties 4, reports/backup 8, repository 9, release manifest/build verification 4. |
+| `npm run build` | PASS | Vite bundle + generated `dist/sw.js` (9 precached URLs); non-fatal mixed-import note for `transitions.ts` remains. |
+| `npm run test:e2e` | PASS (1 skipped) | 12 tests in Chromium + Firefox: 11 passed, 1 skipped (Firefox offline service-worker reload explicitly NOT RUN). Chromium 6/6 including report PDF check; Firefox 5 passed + 1 skipped. |
+| `npm run test:desktop` | PASS (Linux/Xvfb) | `CADENCE_SMOKE_NO_SANDBOX=1 xvfb-run -a npm run test:desktop`: `cadence://app` secure origin, no Node exposure, menu navigation, install status, IndexedDB persisted across relaunch. Required installing `xvfb xauth libnss3 libgbm1 libgtk-3-0 libasound2 libatk-bridge2.0-0 libcups2 libxss1 libxtst6`. |
+| `npm run package` | PASS | Rebuilt `release/Cadence-v0.1.1-source.zip`, `release/Cadence-v0.1.1-web.zip`, `release/SHA256SUMS.txt` after final edits; hashes in that file. |
+| `npm run verify:artifacts` | PASS | Run after final packaging; checksums, ZIP CRCs, membership/exclusions, manifest/README checks pass. |
+| `npm run check:release` | PASS | Run after final packaging; includes version/lockfile alignment, live demo + v0.1.1 tag links, workflow ordering guards and nested artifact verification. |
+
+**Still NOT RUN / BLOCKED:** tagged `v0.1.1` GitHub workflow and macOS x64 confirmation; installed-package launch/install/update/uninstall on any OS; signing/notarisation; Windows/macOS desktop smoke outside CI; Safari/WebKit, mobile, physical devices and Firefox offline; manual keyboard, screen-reader, axe, forced-colours and real-zoom audits; spreadsheet-app CSV rendering; independent security review; educator validation, starter-content licence confirmation and brand clearance. **CD-SRS-001 per-ID mapping (CD-F01–F35, CD-N01–N14, CD-T01–T29) is BLOCKED** — that specification is not in the workspace and must not be invented; see `docs/TRACEABILITY.md`.
+
+**Next owner actions:** commit the v0.1.1 workspace on `main` and push; push tag `v0.1.1`; watch **Actions → Build Cadence desktop apps**; confirm the release page lists all eight `Cadence-0.1.1-*` installers (including `macOS-x64.dmg`/`.zip`), both archives and both checksum files; then install-test on each OS. Exact PowerShell steps are in `docs/RELEASE_HARDENING.md` §7. v0.1.0 stays untouched. B09 remains preparation only — `docs/B09_VALIDATION_PACK.md`.
 
 ## Current state
 

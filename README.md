@@ -2,7 +2,7 @@
 
 # Cadence — assessment workbench
 
-**Version 0.1.0 · technical preview · MIT licence**
+**Version 0.1.1 · technical preview · MIT licence**
 
 Cadence is a free, local-first **assessment workbench for Windows, macOS and Linux desktop apps, plus an installable Progressive Web App (PWA)**, for teacher-entered criterion marks. It keeps the teacher in charge: tap or type exact marks while learners talk, save evidence and feedback separately, finalise only when the evidence is complete, and correct later decisions through reasoned amendments rather than silent edits.
 
@@ -10,13 +10,41 @@ There are no accounts, servers, adverts, telemetry, recording, AI grading, autom
 
 > **Technical preview — not a validated assessment instrument.** The three starter rubrics are original drafts marked `draft_review_pending`. A qualified educator must review every criterion, descriptor, weight and band before real use. Cadence records professional judgements; it does not moderate them or replace school quality assurance.
 
-<p align="center">
-  <a href="../../releases/latest/download/Cadence-0.1.0-Windows-Setup.exe"><img alt="Download Cadence for Windows" src="https://img.shields.io/badge/Windows-Download%20Cadence-0F6B6B?style=for-the-badge"></a>
-  <a href="../../releases/latest/download/Cadence-0.1.0-macOS-arm64.dmg"><img alt="Download Cadence for macOS" src="https://img.shields.io/badge/macOS-Download%20Cadence-17323A?style=for-the-badge"></a>
-  <a href="../../releases/latest/download/Cadence-0.1.0-Linux-x86_64.AppImage"><img alt="Download Cadence for Linux" src="https://img.shields.io/badge/Linux-Download%20Cadence-D9613E?style=for-the-badge"></a>
-</p>
+## Try Cadence now
 
-**These buttons download the matching desktop installer from the latest GitHub Release.** The installers are built on native Windows, macOS and Linux runners by [`.github/workflows/desktop.yml`](.github/workflows/desktop.yml) when a `v*` tag is pushed; until that workflow has run, release assets are **not included** in the repository. Prebuilt, signed or notarised installers are only provided when the release says so; unsigned builds may trigger SmartScreen or Gatekeeper warnings. Prefer the PWA/static option if you do not want to run an unsigned desktop build. See [Desktop apps](#desktop-apps) and [docs/INSTALL.md](docs/INSTALL.md).
+**[Open Cadence — live demo](https://purysho.github.io/Cadence/)** in a current browser. It is the published web app, served from GitHub Pages from this repository. Choose **Try the live demo** on the Home page to rehearse with synthetic candidates; nothing is uploaded and no account is needed.
+
+## Download status
+
+| Version | Status | Desktop builds |
+| --- | --- | --- |
+| **v0.1.0** | **Published** — [release page](../../releases/tag/v0.1.0) | Windows x64 · Linux x64 · macOS Apple silicon. **v0.1.0 does not include a 64-bit Intel Mac build.** |
+| **v0.1.1** | **Prepared in this source tree — not yet published** | Windows x64 · Linux x64 · macOS Apple silicon **and 64-bit Intel (x64)**. The v0.1.1 links below become live once the owner pushes tag `v0.1.1` and the tagged workflow completes. |
+
+Desktop installers are built on native GitHub runners by [`.github/workflows/desktop.yml`](.github/workflows/desktop.yml) and are **not included** in this repository. Prebuilt, signed or notarised installers are only provided when the release says so; unsigned builds may trigger SmartScreen or Gatekeeper warnings. Prefer the live demo/PWA if you do not want to run an unsigned desktop build.
+
+### v0.1.1 downloads — links activate when tag `v0.1.1` is published
+
+| Platform | Download | Also |
+| --- | --- | --- |
+| Windows x64 | [Setup .exe](../../releases/download/v0.1.1/Cadence-0.1.1-Windows-Setup.exe) | [Portable .exe](../../releases/download/v0.1.1/Cadence-0.1.1-Windows-Portable.exe) |
+| macOS Apple silicon (arm64) | [.dmg](../../releases/download/v0.1.1/Cadence-0.1.1-macOS-arm64.dmg) | [.zip](../../releases/download/v0.1.1/Cadence-0.1.1-macOS-arm64.zip) |
+| macOS 64-bit Intel (x64) | [.dmg](../../releases/download/v0.1.1/Cadence-0.1.1-macOS-x64.dmg) | [.zip](../../releases/download/v0.1.1/Cadence-0.1.1-macOS-x64.zip) |
+| Linux x64 | [AppImage](../../releases/download/v0.1.1/Cadence-0.1.1-Linux-x86_64.AppImage) | [.deb](../../releases/download/v0.1.1/Cadence-0.1.1-Linux-amd64.deb) |
+| Archives and checksums | [SHA256SUMS-desktop.txt](../../releases/download/v0.1.1/SHA256SUMS-desktop.txt) | [source ZIP](../../releases/download/v0.1.1/Cadence-v0.1.1-source.zip) · [web ZIP](../../releases/download/v0.1.1/Cadence-v0.1.1-web.zip) · [SHA256SUMS.txt](../../releases/download/v0.1.1/SHA256SUMS.txt) |
+
+**Until `v0.1.1` is published, these links return “Not Found”; that is expected.** The v0.1.1 archives and checksum text are prepared locally and are rebuilt and verified in the tag workflow before publication. Every v0.1.1 desktop build must pass the per-platform artifact check, and the release job refuses to publish unless all eight desktop assets, both archives and both checksum files are present and match.
+
+### Currently published: v0.1.0
+
+| Platform | Published downloads |
+| --- | --- |
+| Windows x64 | [Setup .exe](../../releases/download/v0.1.0/Cadence-0.1.0-Windows-Setup.exe) · [Portable .exe](../../releases/download/v0.1.0/Cadence-0.1.0-Windows-Portable.exe) |
+| macOS Apple silicon (arm64) | [.dmg](../../releases/download/v0.1.0/Cadence-0.1.0-macOS-arm64.dmg) · [.zip](../../releases/download/v0.1.0/Cadence-0.1.0-macOS-arm64.zip) |
+| Linux x64 | [AppImage](../../releases/download/v0.1.0/Cadence-0.1.0-Linux-x86_64.AppImage) · [.deb](../../releases/download/v0.1.0/Cadence-0.1.0-Linux-amd64.deb) |
+| Archives and checksums | [source ZIP](../../releases/download/v0.1.0/Cadence-v0.1.0-source.zip) · [web ZIP](../../releases/download/v0.1.0/Cadence-v0.1.0-web.zip) · [SHA256SUMS-desktop.txt](../../releases/download/v0.1.0/SHA256SUMS-desktop.txt) · [SHA256SUMS.txt](../../releases/download/v0.1.0/SHA256SUMS.txt) |
+
+**No macOS Intel (x64) build exists in v0.1.0.** If you have a 64-bit Intel Mac, use the live demo/PWA for now, build from source, or wait for v0.1.1; the arm64 build is for Apple silicon only. The v0.1.0 release and tag stay immutable. See [docs/RELEASE_HARDENING.md](docs/RELEASE_HARDENING.md) for the verified state of both versions.
 
 ## What Cadence does
 
@@ -52,7 +80,7 @@ Additional captures: [finalise confirmation](docs/screenshots/03-finalise-dialog
 
 Cadence can be installed as a PWA in Chrome or Edge on Windows and ChromeOS, Chrome, Edge or Safari on macOS, Chrome or Chromium on Linux, Chrome on Android, and Safari on iPhone or iPad. The app needs a secure HTTPS address (or `localhost` during development) for the service worker and install prompt.
 
-1. Open the published Cadence site in a supported browser. If you are hosting it yourself, see [docs/INSTALL.md](docs/INSTALL.md) for GitHub Pages and static-host instructions.
+1. Open [the published Cadence site](https://purysho.github.io/Cadence/) in a supported browser. If you are hosting it yourself, see [docs/INSTALL.md](docs/INSTALL.md) for GitHub Pages and static-host instructions.
 2. Use the install icon in the address bar or the browser menu’s **Install Cadence** command. Safari on macOS uses **File → Add to Dock**; iPhone and iPad use **Share → Add to Home Screen**.
 3. Load Cadence once while online, then reload or reopen it once so the generated service worker can take control. The Help page reports whether the offline cache is ready.
 4. Export a full backup from **Data** after every real session. Local storage has no cloud copy and no password recovery.
@@ -63,13 +91,16 @@ Cadence can be installed as a PWA in Chrome or Edge on Windows and ChromeOS, Chr
 
 Cadence also builds as real desktop apps using Electron, with the production web bundle inside the app. Each app uses its own local profile on the stable `cadence://app` origin, so records persist between launches and stay separate from any browser-installed PWA. The desktop window has no Node.js access, denies device permissions and blocks navigation away from the app origin.
 
-| Platform | Release assets |
+| Platform | v0.1.1 release assets |
 | --- | --- |
-| Windows | `Cadence-0.1.0-Windows-Setup.exe` (installer), `Cadence-0.1.0-Windows-Portable.exe` |
-| macOS | `Cadence-0.1.0-macOS-arm64.dmg`, `Cadence-0.1.0-macOS-x64.dmg` (plus `.zip` builds) |
-| Linux | `Cadence-0.1.0-Linux-x86_64.AppImage`, `Cadence-0.1.0-Linux-amd64.deb` |
+| Windows x64 | `Cadence-0.1.1-Windows-Setup.exe` (installer), `Cadence-0.1.1-Windows-Portable.exe` |
+| macOS Apple silicon | `Cadence-0.1.1-macOS-arm64.dmg`, `Cadence-0.1.1-macOS-arm64.zip` |
+| macOS 64-bit Intel | `Cadence-0.1.1-macOS-x64.dmg`, `Cadence-0.1.1-macOS-x64.zip` |
+| Linux x64 | `Cadence-0.1.1-Linux-x86_64.AppImage`, `Cadence-0.1.1-Linux-amd64.deb` |
 
-These assets are produced by `.github/workflows/desktop.yml` on native GitHub runners. **They are not committed to the repository**; pushing a `v*` tag runs the workflow and attaches the installers, `SHA256SUMS-desktop.txt`, freshly built source/web ZIPs and `SHA256SUMS.txt` to the GitHub Release. You do not need to commit `release/`. Builds are unsigned unless signing secrets are configured, and no app-store listing or automatic updater is included.
+These assets are produced by `.github/workflows/desktop.yml` on native GitHub runners. **They are not committed to the repository**; pushing tag `v0.1.1` runs the workflow and attaches the installers, `SHA256SUMS-desktop.txt`, freshly built source/web ZIPs and `SHA256SUMS.txt` to the GitHub Release. You do not need to commit `release/`. Builds are unsigned unless signing secrets are configured, and no app-store listing or automatic updater is included.
+
+The macOS job now runs the Intel and Apple silicon builds as separate explicit steps (`dist:mac:x64`, then `dist:mac:arm64`), because passing `--mac dmg zip` on the command line previously let electron-builder build only the runner’s host architecture. That is the likely cause of the missing Intel Mac assets in v0.1.0; the fix is verified by unit tests and by the macOS architecture check in `scripts/verify-desktop-build.mjs`, and awaits a tagged CI run for confirmation.
 
 To build locally on your own operating system:
 
@@ -80,7 +111,7 @@ node desktop/node_modules/electron/install.js
 npm run desktop:dist:linux   # or desktop:dist:win / desktop:dist:mac
 ```
 
-Run `npm run desktop:start` for a development launch of the desktop shell against the built `dist/` bundle. Note that `desktop/package.json` uses placeholder `https://cadence.invalid` homepage and maintainer metadata until the owner supplies real public URLs. See [docs/INSTALL.md](docs/INSTALL.md) for package-specific steps, the GitHub workflow run instructions and the PWA fallback.
+`desktop:dist:mac` builds x64 and arm64 in sequence. Run `npm run desktop:start` for a development launch of the desktop shell against the built `dist/` bundle. `desktop/package.json` now uses the real homepage `https://purysho.github.io/Cadence/`; the Linux `.deb` maintainer field still carries a documented build-only placeholder address until the owner supplies a valid public contact. See [docs/INSTALL.md](docs/INSTALL.md) for package-specific steps, the GitHub workflow run instructions and the PWA fallback.
 
 ## Run from source
 
@@ -90,29 +121,29 @@ Requirements: Node.js 22, 23 or 24 and npm. The lockfile pins a reproducible dep
 npm ci
 npm run dev          # development server; the service worker is not registered in dev
 npm run typecheck
-npm test             # 77 unit and integration tests across 6 files
+npm test             # 81 unit and integration tests across 7 files
 npm run build        # strict TypeScript + Vite build, then generates dist/sw.js
 npm run preview      # serves the production build for offline/PWA checks
 ```
 
-Browser tests use Playwright Chromium against the production preview:
+Browser tests use Playwright against the production preview in **Chromium and Firefox** desktop:
 
 ```bash
-npx playwright install chromium
+npx playwright install chromium firefox
 npx playwright install-deps chromium   # Linux only, if system libraries are missing
 npm run test:e2e
 ```
 
-The three browser flows cover marking, finalisation and exports; reasoned amendment, revision history and voiding; backup, integrity check, erase-all, merge restore and malformed-file rejection; and an offline reload through the generated service worker.
+The browser suite runs the same serial flows in both projects: marking, finalisation, CSV and report downloads, reasoned amendment and voiding; backup, integrity check, erase-all, merge restore and malformed-file rejection; no cross-origin requests during a demo session; keyboard-only skip link, dialog focus, Escape, focus restore and workbench marking keys; and 640 px (200% zoom equivalent) reflow on Home, Help and Data. Chromium additionally renders the student report to PDF and checks it is a real PDF, and checks the service-worker offline reload. The Firefox project skips the offline reload test explicitly, so Firefox offline remains **NOT RUN**. At v0.1.1 the suite reports 11 passed and 1 skipped across the two projects; Chromium passes 6 of 6 and Firefox 5 of 6. Safari/WebKit, mobile browsers and manual screen-reader checks remain NOT RUN.
 
 ## Release files and checksums
 
-The `release/` folder contains two deterministic archives and one checksum file:
+The `release/` folder contains two deterministic archives and one checksum file for the current tree:
 
 | File | Purpose |
 | --- | --- |
-| `release/Cadence-v0.1.0-web.zip` | Built static site for GitHub Pages or any static HTTPS host. Contains only `dist` output: HTML, bundled CSS/JS, manifest, icons, `.nojekyll` and generated `sw.js`. No `CNAME` is imposed. |
-| `release/Cadence-v0.1.0-source.zip` | Complete source tree without `node_modules` (including `desktop/node_modules`), `dist`, `release`, test output or `.git`. Includes tests, docs, screenshots, scripts, `desktop/*` and both workflows. |
+| `release/Cadence-v0.1.1-web.zip` | Built static site for GitHub Pages or any static HTTPS host. Contains only `dist` output: HTML, bundled CSS/JS, manifest, icons, `.nojekyll` and generated `sw.js`. No `CNAME` is imposed. |
+| `release/Cadence-v0.1.1-source.zip` | Complete source tree without `node_modules` (including `desktop/node_modules`), `dist`, `release`, test output or `.git`. Includes tests, docs, screenshots, scripts, `desktop/*` and both workflows. |
 | `release/SHA256SUMS.txt` | SHA-256 checksums for both ZIPs. |
 
 Verify downloads before use:
@@ -123,8 +154,8 @@ shasum -a 256 -c SHA256SUMS.txt      # macOS
 sha256sum -c SHA256SUMS.txt          # Linux
 
 # Windows PowerShell
-Get-FileHash .\Cadence-v0.1.0-web.zip -Algorithm SHA256
-Get-FileHash .\Cadence-v0.1.0-source.zip -Algorithm SHA256
+Get-FileHash .\Cadence-v0.1.1-web.zip -Algorithm SHA256
+Get-FileHash .\Cadence-v0.1.1-source.zip -Algorithm SHA256
 ```
 
 Release gates were run in this order:
@@ -133,25 +164,26 @@ Release gates were run in this order:
 npm run typecheck
 npm test
 npm run build
-npm run package             # writes both ZIPs and SHA256SUMS.txt
-npm run verify:artifacts    # checks checksums, ZIP CRCs, members, desktop files, PWA files and screenshots
-npm run check:release       # checks docs, desktop config/download links/workflow, privacy/no-network rules and re-runs artifact verification
+npm run package                  # writes both ZIPs and SHA256SUMS.txt
+npm run verify:artifacts         # checks checksums, ZIP CRCs, members, desktop files, PWA files and screenshots
+npm run verify:release-manifest  # in CI: all 8 desktop assets + both archives, present and checksummed
+npm run check:release            # checks docs, desktop config/download links/workflow, privacy/no-network rules and re-runs artifact verification
 ```
 
-`release/SHA256SUMS.txt` is the authoritative list of archive hashes; it is regenerated whenever the archives are rebuilt. Packaging is deterministic for a fixed source tree and build output. The tag workflow rebuilds and verifies these archives before attaching them to the release, so you do not need to commit `release/` when using the GitHub workflow.
+`verify:desktop <windows|macos|linux>` checks one platform’s build output before upload (and `lipo` architectures on macOS runners); `verify:release-manifest` checks the merged release asset set before publishing. Both are wired into `.github/workflows/desktop.yml` and unit-tested. `release/SHA256SUMS.txt` is the authoritative list of archive hashes; it is regenerated whenever the archives are rebuilt. Packaging is deterministic for a fixed source tree and build output. The tag workflow rebuilds and verifies these archives before attaching them to the release, so you do not need to commit `release/` when using the GitHub workflow.
 
 ## Upload to GitHub with GitHub Desktop
 
-1. Extract `Cadence-v0.1.0-source.zip` into a new folder.
+1. Extract `Cadence-v0.1.1-source.zip` into a new folder, or use your existing clone with these changes.
 2. In **GitHub Desktop**, choose **File → Add local repository**, select that folder, and create a repository when prompted (or initialise one first with **File → New repository** and copy the files into it).
-3. Enter a short summary such as `Cadence v0.1.0 technical preview` and choose **Commit to main**.
-4. Choose **Publish repository**. Uncheck **Keep this code private** if you want free GitHub Pages hosting on a public repository.
-5. To test the native builds without publishing, open **Actions → Build Cadence desktop apps → Run workflow**; each OS uploads its installers as workflow artifacts. To publish downloads, create a GitHub Release with the tag `v0.1.0`: the tag workflow smoke-tests and builds the desktop apps, rebuilds and verifies the source/web ZIPs, then attaches every installer, both ZIPs and both checksum files to the release. The README download buttons then resolve to the real assets.
+3. Enter a short summary such as `Cadence v0.1.1 release hardening` and choose **Commit to main**.
+4. Choose **Push origin** (or **Publish repository** for a new repository).
+5. To test the native builds without publishing, open **Actions → Build Cadence desktop apps → Run workflow**; each OS verifies and uploads its installers as workflow artifacts. To publish downloads, push a tag `v0.1.1` (or create a GitHub Release for a new tag `v0.1.1`): the tag workflow checks the tag matches `package.json`, smoke-tests and builds the desktop apps, verifies each platform’s artifacts, rebuilds and verifies the source/web ZIPs, checks the complete release manifest, then attaches every installer, both ZIPs and both checksum files to the release. The v0.1.1 download links above then resolve to real assets.
 6. Never commit real learner data, school exports or backup files. The repository contains synthetic data only. Commit `release/*.zip` only if you specifically want them in the repository page; the tag workflow does not depend on them.
 
 ## Publish with GitHub Pages
 
-A workflow is included at [.github/workflows/pages.yml](.github/workflows/pages.yml). It runs typecheck, unit/integration tests and the production build, then deploys `dist/` with GitHub’s official Pages actions.
+A workflow is included at [.github/workflows/pages.yml](.github/workflows/pages.yml). It runs typecheck, unit/integration tests and the production build, then deploys `dist/` with GitHub’s official Pages actions. The published site is already live at <https://purysho.github.io/Cadence/>.
 
 1. Push the repository to GitHub (GitHub Desktop steps above).
 2. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
@@ -164,7 +196,7 @@ Custom domains are optional. Add your own `CNAME` file to `public/`, configure t
 ## Backup, privacy and data limits
 
 - **Storage:** IndexedDB database `purysho-cadence` on this browser profile and device. It is not encrypted by Cadence.
-- **No telemetry:** the app makes no feature network requests and includes no analytics, accounts, advertising or third-party runtime code.
+- **No telemetry:** the app makes no feature network requests and includes no analytics, accounts, advertising or third-party runtime code. Automated browser checks confirm no cross-origin requests during a demo session in Chromium and Firefox.
 - **Backups:** backup JSON contains rubrics, sessions, drafts, final revisions, voids, private notes and audit events. Treat every backup as sensitive personal data and store it under your school’s policy.
 - **Limits:** 50 sessions, 500 candidates per session, 500 rubric revisions, 10,000 final records and 100,000 audit events; import files are capped at 20 MiB and roster input at 1 MiB.
 - **No sync:** clearing site data, switching browser profile or device, or losing the device loses the records unless you have a backup.
@@ -176,15 +208,17 @@ See [docs/PRIVACY.md](docs/PRIVACY.md), [docs/ASSESSMENT_LIMITS.md](docs/ASSESSM
 | Document | Contents |
 | --- | --- |
 | [Help guide](docs/HELP.md) | Complete workflow: scoring, finalisation, amendments, voiding, reports, backups and installation |
-| [Install guide](docs/INSTALL.md) | PWA installation on Windows, macOS, Linux and mobile; static hosting and GitHub Pages |
+| [Install guide](docs/INSTALL.md) | Desktop packages, PWA installation on Windows, macOS, Linux and mobile; static hosting and GitHub Pages |
+| [Release hardening](docs/RELEASE_HARDENING.md) | v0.1.0 published baseline, v0.1.1 changes, evidence ledger, blockers and owner publish steps |
+| [B09 validation pack](docs/B09_VALIDATION_PACK.md) | Educator review checklist, sign-off template and synthetic paper-vs-Cadence pilot protocol |
 | [Privacy](docs/PRIVACY.md) | Local storage model, what is and is not collected, backups and erasure |
 | [Accessibility](docs/ACCESSIBILITY.md) | Implemented accessibility measures and verification limits |
 | [Assessment limits](docs/ASSESSMENT_LIMITS.md) | What Cadence does not claim or replace |
 | [Content review](docs/CONTENT_REVIEW.md) | Starter rubric provenance, review state and outstanding educator validation |
-| [Traceability matrix](docs/TRACEABILITY.md) | P0 requirements mapped to source, tests and honest status |
-| [Release candidate notes](docs/RELEASE_CANDIDATE.md) | Scope, evidence, gates and remaining blockers |
+| [Traceability matrix](docs/TRACEABILITY.md) | P0 requirements mapped to source, tests and honest status, including the blocked CD-SRS-001 reconciliation |
+| [Release candidate notes](docs/RELEASE_CANDIDATE.md) | Scope, evidence, gates and remaining blockers for v0.1.1 |
 | [Architecture decision record](docs/adr/0001-local-first-architecture.md) | Why Cadence is a browser-local PWA with IndexedDB |
-| [Changelog](CHANGELOG.md) | Version 0.1.0 scope |
+| [Changelog](CHANGELOG.md) | Version history: v0.1.0 published, v0.1.1 hardening |
 | [Handoff](HANDOFF.md) | Cumulative programme status, evidence and next steps |
 
 ## Licence

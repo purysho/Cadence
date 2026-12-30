@@ -107,7 +107,7 @@ The Help page shows live status for: running as installed app, browser install p
 
 ### Desktop apps
 
-1. Download the package for your computer from the project’s Releases page: `Cadence-0.1.0-Windows-Setup.exe` (or the portable `.exe`), the macOS `.dmg` / `.zip`, or the Linux `.AppImage` / `.deb`.
+1. Download the package for your computer from the project’s Releases page: `Cadence-0.1.1-Windows-Setup.exe` (or the portable `.exe`), the macOS `.dmg` / `.zip` for **Apple silicon or 64-bit Intel** (choose the matching architecture), or the Linux x64 `.AppImage` / `.deb`. The live web app is at <https://purysho.github.io/Cadence/>. The currently published desktop release v0.1.0 has Apple silicon macOS only — no Intel Mac build; v0.1.1 is not yet published and its links become live when tag `v0.1.1` is published.
 2. Check its SHA-256 value against the release’s `SHA256SUMS-desktop.txt` before running it.
 3. Install or launch the app. If the release is unsigned, Windows SmartScreen or macOS Gatekeeper may warn you; only continue if you trust the source and the checksum matches. Signed and notarised builds are only provided when the release says so.
 4. Each desktop app keeps records in its own local profile, separate from any browser-installed PWA. To move records, export a full backup from the old app and import it in the new one.
@@ -124,11 +124,11 @@ The Help page shows live status for: running as installed app, browser install p
 
 ## Limits of the technical preview
 
-- Version 0.1.0 is a **technical preview**, not a validated examination or accreditation instrument. The starter rubrics are unvalidated drafts and must be reviewed by qualified educators before real assessment.
+- Version 0.1.1 is a **technical preview**, not a validated examination or accreditation instrument. The starter rubrics are unvalidated drafts and must be reviewed by qualified educators before real assessment.
 - Cadence records professional judgements; it does not moderate them, guarantee comparability between markers, or replace school quality-assurance processes.
 - There are no accounts, multi-device sync, automatic marking, AI feedback, audio recording, ranking, spell-checking, attendance records or analytics beyond the documented exact totals.
 - Reports are generic teacher-feedback sheets. Your school remains responsible for accessibility arrangements, data protection, retention and any statutory reporting format.
-- Browser automation currently covers Chromium desktop only. Other browsers, mobile manual testing, screen-reader testing and Windows/macOS installer runs on GitHub require separate verification.
+- Browser automation covers Chromium and Firefox desktop; the service-worker offline reload is asserted in Chromium only and remains unverified in Firefox. Safari/WebKit, mobile browsers, manual screen-reader testing, automated axe/forced-colours audits and installed-package runs on Windows and macOS remain **NOT RUN** and require separate verification.
 - Desktop packages are built by the included workflow on native Windows, macOS and Linux runners. They are unsigned unless the release notes say otherwise, and no app-store listing or automatic update service is provided. Installation applies to the desktop build or PWA/static build you choose to run.
 
 See [ASSESSMENT_LIMITS.md](ASSESSMENT_LIMITS.md) for the full statement of scope.

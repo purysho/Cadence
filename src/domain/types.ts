@@ -250,7 +250,7 @@ export type ScoreOutcome = CompleteScore | PartialScore;
 
 export type MutationResult = { session: Session; event?: AuditEventDraft };
 
-export const APP_VERSION = "0.1.0";
+export const APP_VERSION = "0.1.1";
 export const SCHEMA_VERSION = 1;
 export const SCORE_POLICY = "cd-score-v1" as const;
 export const TICKS_PER_POINT = 4;

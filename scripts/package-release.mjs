@@ -18,7 +18,7 @@ function walk(dir, base = dir) {
   return files;
 }
 
-const SOURCE_EXCLUDES = new Set(["node_modules", "dist", "release", ".git", "test-results", "playwright-report", "artifacts", ".DS_Store"]);
+const SOURCE_EXCLUDES = new Set(["node_modules", "dist", "release", ".git", "test-results", "playwright-report", "artifacts", ".DS_Store", ".freecode-source-ready"]);
 const sourceFiles = walk(root).filter((rel) => !rel.split("/").some((part) => SOURCE_EXCLUDES.has(part)));
 const sourceEntries = sourceFiles.map((rel) => ({ name: rel, data: readFileSync(resolve(root, rel)) }));
 const sourceZip = createZip(sourceEntries);

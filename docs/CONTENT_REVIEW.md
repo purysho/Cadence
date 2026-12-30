@@ -1,6 +1,6 @@
 # Starter content review record
 
-Cadence v0.1.0 ships three original starter rubrics. They are included so a teacher can rehearse the workflow and adapt a structure; they are **not validated assessment instruments**. Every starter rubric is seeded with review state `draft_review_pending`.
+Cadence v0.1.1 (prepared; v0.1.0 is the currently published release) ships three original starter rubrics. They are included so a teacher can rehearse the workflow and adapt a structure; they are **not validated assessment instruments**. Every starter rubric is seeded with review state `draft_review_pending`. The three rubrics are unchanged between v0.1.0 and v0.1.1, and none of the review gates below has been completed. A ready-to-use reviewer checklist, sign-off template and synthetic pilot protocol are in [B09_VALIDATION_PACK.md](B09_VALIDATION_PACK.md).
 
 ## Review state
 

@@ -107,6 +107,9 @@ jobs:
         run: npm --prefix desktop run ${{ matrix.command }}
         timeout-minutes: 20
 
+      - name: Verify required desktop artifacts
+        run: node scripts/verify-desktop-build.mjs ${{ matrix.platform }}
+
       - name: List built installers
         shell: bash
         run: ls -lh release/desktop
@@ -142,6 +145,15 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
+      - name: Verify release tag matches package version
+        shell: bash
+        run: |
+          EXPECTED="v$(node -p "require('./package.json').version")"
+          if [ "${{ github.ref_name }}" != "$EXPECTED" ]; then
+            echo "Tag ${{ github.ref_name }} does not match package version $EXPECTED. Refusing to publish mismatched assets."
+            exit 1
+          fi
+
       - name: Install pinned web dependencies
         run: npm ci --no-audit --no-fund
 
@@ -170,6 +182,9 @@ jobs:
             sha256sum "$file"
           done > SHA256SUMS-desktop.txt
           cat SHA256SUMS-desktop.txt
+
+      - name: Verify complete release manifest before publishing
+        run: npm run verify:release-manifest
 
       - name: Create or update GitHub Release
         uses: softprops/action-gh-release@v2

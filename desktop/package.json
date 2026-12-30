@@ -1,10 +1,10 @@
 {
   "name": "cadence-desktop",
   "productName": "Cadence",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Cadence desktop — local-first live assessment workbench for Windows, macOS and Linux.",
-  "homepage": "https://cadence.invalid",
+  "homepage": "https://purysho.github.io/Cadence/",
   "desktopName": "Cadence",
   "author": "Cadence contributors",
   "license": "MIT",
@@ -14,7 +14,9 @@
     "pack": "electron-builder --dir",
     "dist": "electron-builder",
     "dist:win": "electron-builder --win nsis portable",
-    "dist:mac": "electron-builder --mac dmg zip",
+    "dist:mac": "npm run dist:mac:x64 && npm run dist:mac:arm64",
+    "dist:mac:x64": "electron-builder --mac dmg zip --x64",
+    "dist:mac:arm64": "electron-builder --mac dmg zip --arm64",
     "dist:linux": "electron-builder --linux AppImage deb"
   },
   "devDependencies": {

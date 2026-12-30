@@ -1,6 +1,22 @@
 # Requirement traceability matrix
 
-This matrix maps the P0 requirements delivered in the Cadence v0.1.0 technical preview to implementation, evidence and honest status. Row identifiers are the programme’s P0 register keys; descriptions paraphrase the requirement so the matrix can be read without the original specification. P1 features were not authorised and are not included.
+This matrix maps the P0 requirements delivered in the Cadence technical preview to implementation, evidence and honest status. The main table below was written for v0.1.0; the **v0.1.1 reconciliation** section immediately after the status definitions supersedes its status, evidence and limits for the current workspace. Row identifiers are the programme’s P0 register keys; descriptions paraphrase the requirement so the matrix can be read without the original specification. P1 features were not authorised and are not included.
+
+## v0.1.1 hardening reconciliation (CD-RH-001)
+
+**Version:** 0.1.1 prepared locally; v0.1.0 is the published release (tag `v0.1.0` → `c61def1`, 10 assets, no macOS Intel x64 build). See `RELEASE_HARDENING.md` for the full ledger and `B09_VALIDATION_PACK.md` for human review preparation.
+
+| ID | v0.1.1 status | Updated evidence and limits |
+| --- | --- | --- |
+| P0-01, P0-06, P0-11, P0-14 | PASS (with limits) | Playwright now runs Chromium **and Firefox** desktop: no cross-origin requests during demo + Help; keyboard-only skip link, dialog focus, Escape, focus restore and ArrowUp/Delete in both; Chromium prints the student report to a real PDF; offline service-worker reload remains Chromium-only (Firefox skipped, NOT RUN). Manual audits, Safari/WebKit, mobile and devices remain NOT RUN. |
+| P0-15 | PASS (local) | README leads with the live demo, states v0.1.0 published (no Intel macOS) and v0.1.1 prepared/not yet published, and uses explicit `releases/download/v0.1.1/...` links for Windows x64, macOS arm64, macOS x64, Linux x64, archives and checksums. `check:release` enforces these and forbids ambiguous `releases/latest` links and placeholder domains in README. The live site and v0.1.0 Release are confirmed published; the **v0.1.1 release remains NOT RUN** until the owner pushes tag `v0.1.1`. |
+| P0-16 | PASS (local) | Typecheck PASS; Vitest **7 files / 81 tests** PASS (adds 4 release manifest/build-verification tests); Playwright **12 tests: 11 passed, 1 skipped** across Chromium and Firefox; desktop Electron smoke PASS on Linux/Xvfb for v0.1.1; build, deterministic packaging, artifact and release checks PASS. Windows/macOS desktop smoke, installed-package tests and independent reproduction NOT RUN. |
+| P0-17 | PARTIAL | v0.1.0 workflow run `52715368884` succeeded and published 10 assets, but **no macOS x64 asset**. Local v0.1.1 fix: explicit `dist:mac:x64`/`dist:mac:arm64`, per-platform `verify-desktop-build.mjs` (with macOS `lipo` architecture check), tag/version guard and complete-manifest check before publish, all unit-tested. Tagged v0.1.1 run, installer install/uninstall and signing/notarisation remain NOT RUN. |
+| P0-02–P0-05, P0-07–P0-10, P0-12, P0-13 | PASS | Unchanged behaviour; existing unit/integration/browser evidence still passes. Spreadsheet-app CSV rendering remains NOT RUN. |
+
+### CD-SRS-001 direct mapping — BLOCKED
+
+The parent specification **CD-SRS-001**, including the numbered requirements `CD-F01–CD-F35`, `CD-N01–CD-N14` and `CD-T01–T29`, is **not present in this workspace or repository**. A per-ID mapping would therefore require inventing requirement text, which is not acceptable. Status: **BLOCKED — awaiting the owner supplying CD-SRS-001**. What can be mapped honestly today is the programme register `P0-01–P0-17` above, the scoring requirements `CD-G01–G30` (covered by `tests/unit/scoring.test.ts`), and the starter rubrics `CD-R001–CD-R003` (see `CONTENT_REVIEW.md` and `B09_VALIDATION_PACK.md`). When CD-SRS-001 is supplied, add a requirement-by-requirement table with implementation, test/evidence and PASS/FAIL/NOT RUN/BLOCKED status.
 
 ## Status definitions
 

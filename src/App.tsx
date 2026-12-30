@@ -1,7 +1,7 @@
 import { Component, useCallback, useEffect, useMemo, useState, type ErrorInfo, type ReactNode } from "react";
 import starterRubricsJson from "./content/starter-rubrics.json";
 import { randomId } from "./domain/ids";
-import type { RubricRevision, Session } from "./domain/types";
+import { APP_VERSION, type RubricRevision, type Session } from "./domain/types";
 import { CadenceRepository } from "./persistence/repository";
 import { useInstallState } from "./pwa";
 import { AppContext, type ToastTone } from "./ui/AppContext";
@@ -155,7 +155,7 @@ export function App() {
           </nav>
           <div className="topbar__meta">
             <span className={`net-pill${online ? "" : " net-pill--off"}`} title={online ? "Online" : "Offline — local data still works"}><Icon name="offline" size={15} /><span>{online ? "On device" : "Offline"}</span></span>
-            <span className="version-tag">v0.1.0 · technical preview</span>
+            <span className="version-tag">v{APP_VERSION} · technical preview</span>
           </div>
         </div>
       </header>

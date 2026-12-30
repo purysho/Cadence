@@ -74,7 +74,7 @@ if (existsSync(sumsFile)) {
 
 try {
   const source = readZip(resolve(releaseDir, sourceName));
-  for (const required of ["package.json", "package-lock.json", "README.md", "LICENSE", "CHANGELOG.md", "HANDOFF.md", "src/App.tsx", "src/pages/ReviewPage.tsx", "src/pages/DataPage.tsx", "public/manifest.webmanifest", "public/sw.js", "scripts/generate-sw.mjs", "scripts/package-release.mjs", "docs/hero-banner.svg", "docs/screenshots/01-home.png", "docs/screenshots/04-review.png", "docs/screenshots/08-mobile-workbench.png", ".github/workflows/pages.yml", ".github/workflows/desktop.yml", "desktop/package.json", "desktop/package-lock.json", "desktop/main.cjs", "desktop/preload.cjs", "desktop/build/icon.ico", "desktop/build/icon.icns", "desktop/build/icon.png", "desktop/build/icons/16x16.png", "desktop/build/icons/512x512.png", "scripts/smoke-desktop.mjs"]) {
+  for (const required of ["package.json", "package-lock.json", "README.md", "LICENSE", "CHANGELOG.md", "HANDOFF.md", "src/App.tsx", "src/pages/ReviewPage.tsx", "src/pages/DataPage.tsx", "public/manifest.webmanifest", "public/sw.js", "scripts/generate-sw.mjs", "scripts/package-release.mjs", "scripts/release-assets.mjs", "scripts/verify-desktop-build.mjs", "scripts/verify-release-manifest.mjs", "tests/unit/release-manifest.test.ts", "docs/RELEASE_HARDENING.md", "docs/B09_VALIDATION_PACK.md", "docs/hero-banner.svg", "docs/screenshots/01-home.png", "docs/screenshots/04-review.png", "docs/screenshots/08-mobile-workbench.png", ".github/workflows/pages.yml", ".github/workflows/desktop.yml", "desktop/package.json", "desktop/package-lock.json", "desktop/main.cjs", "desktop/preload.cjs", "desktop/build/icon.ico", "desktop/build/icon.icns", "desktop/build/icon.png", "desktop/build/icons/16x16.png", "desktop/build/icons/512x512.png", "scripts/smoke-desktop.mjs"]) {
     check(source.has(required), `source ZIP contains ${required}`);
   }
   check(![...source.keys()].some((name) => /^(node_modules|dist|release|test-results)\//.test(name) || /(^|\/)node_modules\//.test(name)), "source ZIP excludes node_modules, dist, release and test output");
@@ -88,7 +88,9 @@ try {
     check(desktopBuild.includes(target), `source ZIP desktop config includes target ${target}`);
   }
   const sourceReadme = source.get("README.md")?.toString("utf8") ?? "";
-  check(!/href="docs\/INSTALL\.md#/.test(sourceReadme) && sourceReadme.includes("releases/latest/download/"), "source ZIP README points download buttons at release assets");
+  check(!/href="docs\/INSTALL\.md#/.test(sourceReadme) && sourceReadme.includes(`releases/download/v${pkg.version}/`), "source ZIP README points download links at the tagged release assets");
+  check(sourceReadme.includes("https://purysho.github.io/Cadence/"), "source ZIP README links the live Cadence demo");
+  check(!sourceReadme.includes("releases/latest/download"), "source ZIP README avoids ambiguous latest-release links");
   console.log(`Source ZIP: ${source.size} members`);
 } catch (error) { errors.push(`FAIL source ZIP integrity: ${error instanceof Error ? error.message : String(error)}`); }
 

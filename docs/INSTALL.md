@@ -2,35 +2,41 @@
 
 Cadence is available as **desktop apps for Windows, macOS and Linux** and as an installable **Progressive Web App (PWA)**.
 
-The README download buttons point to desktop assets on the latest GitHub Release. Those assets are built by `.github/workflows/desktop.yml` on native GitHub runners when a `v*` tag is pushed, so they are **not included** in the repository until that workflow has run. Unsigned builds may show Windows SmartScreen or macOS Gatekeeper warnings; signed and notarised builds are only provided when the release says so.
+**Live web app:** <https://purysho.github.io/Cadence/>. **Currently published desktop release:** v0.1.0 — Windows x64, Linux x64 and macOS Apple silicon only; **v0.1.0 does not include a 64-bit Intel Mac build**. **v0.1.1 is prepared in the source tree but not yet published**; its tagged links in the README become live once the owner pushes tag `v0.1.1`.
+
+Desktop assets are built by `.github/workflows/desktop.yml` on native GitHub runners and are **not included** in the repository. Unsigned builds may show Windows SmartScreen or macOS Gatekeeper warnings; signed and notarised builds are only provided when the release says so.
 
 ## Desktop apps
 
-Release asset names:
+Release asset names for **v0.1.1** (activate when tag `v0.1.1` is published):
 
 | Platform | Assets |
 | --- | --- |
-| Windows (x64) | `Cadence-0.1.0-Windows-Setup.exe`, `Cadence-0.1.0-Windows-Portable.exe` |
-| macOS | `Cadence-0.1.0-macOS-arm64.dmg`, `Cadence-0.1.0-macOS-x64.dmg`, plus `.zip` builds |
-| Linux (x64) | `Cadence-0.1.0-Linux-x86_64.AppImage`, `Cadence-0.1.0-Linux-amd64.deb` |
+| Windows (x64) | `Cadence-0.1.1-Windows-Setup.exe`, `Cadence-0.1.1-Windows-Portable.exe` |
+| macOS Apple silicon (arm64) | `Cadence-0.1.1-macOS-arm64.dmg`, `Cadence-0.1.1-macOS-arm64.zip` |
+| macOS 64-bit Intel (x64) | `Cadence-0.1.1-macOS-x64.dmg`, `Cadence-0.1.1-macOS-x64.zip` |
+| Linux (x64) | `Cadence-0.1.1-Linux-x86_64.AppImage`, `Cadence-0.1.1-Linux-amd64.deb` |
 
-1. Download the asset for your computer from the GitHub Release.
+The currently published **v0.1.0** release has `Cadence-0.1.0-Windows-Setup.exe`, `Cadence-0.1.0-Windows-Portable.exe`, `Cadence-0.1.0-macOS-arm64.dmg`, `Cadence-0.1.0-macOS-arm64.zip`, `Cadence-0.1.0-Linux-x86_64.AppImage` and `Cadence-0.1.0-Linux-amd64.deb`. **No `Cadence-0.1.0-macOS-x64.*` asset exists.** On a 64-bit Intel Mac, use the live demo/PWA, build from source, or wait for v0.1.1; do not install the arm64 build on Intel.
+
+1. Download the asset for your computer from the GitHub Release matching the version you want (check the release tag and the filename architecture).
 2. Check its SHA-256 value against `SHA256SUMS-desktop.txt` in the same release before running it.
 3. Install or launch it. On Windows, run the Setup `.exe` or the portable `.exe`; on macOS, open the `.dmg` and drag Cadence to Applications; on Linux, make the AppImage executable or install the `.deb` with your package manager.
 4. Cadence uses its own local profile (`cadence://app`), separate from any browser-installed PWA. To move records, export a full backup from the old app and import it in the new one.
 
 The desktop apps are built from the same production bundle and scoring engine as the PWA. Each app keeps records in its own local Electron profile on the stable `cadence://app` origin; it does not register the web service worker, because all files are bundled. Packaging configuration lives in `desktop/package.json`; the native build workflow is `.github/workflows/desktop.yml`.
 
-Package metadata currently uses the reserved placeholder homepage `https://cadence.invalid` and maintainer `maintainers@cadence.invalid`. Replace those in `desktop/package.json` with real project URLs before a formal public release; `.invalid` guarantees the placeholder cannot point at a real site.
+Desktop package metadata now uses the real homepage `https://purysho.github.io/Cadence/`. The Linux `.deb` maintainer field still contains the build-only placeholder `maintainers@cadence.invalid`; it is retained verbatim because Debian package metadata requires a maintainer string, and the owner must supply a valid public contact address before it can be replaced. The `.invalid` suffix guarantees the placeholder cannot reach a real mailbox.
 
 ### Build the installers on GitHub
 
-1. Push the repository source to GitHub on the default branch; committing the contents of `Cadence-v0.1.0-source.zip` is enough. You do not need to commit `release/` outputs.
-2. To test packaging without publishing a release, open **Actions → Build Cadence desktop apps → Run workflow** on the default branch. Windows, macOS and Linux jobs each smoke-test the desktop shell, build their installers and upload them as workflow artifacts.
-3. To create the public download release, publish a GitHub Release with the tag `v0.1.0`. The tag push runs the same three build jobs; once they pass, the release job builds the production site, packages and verifies fresh source/web ZIPs with `SHA256SUMS.txt`, writes `SHA256SUMS-desktop.txt`, and attaches every installer plus both ZIPs and both checksum files to the release.
-4. Confirm the release contains the asset names in the table above and both checksum files before sharing the download buttons.
+1. Push the repository source to GitHub on the default branch; committing the contents of `Cadence-v0.1.1-source.zip` is enough. You do not need to commit `release/` outputs.
+2. To test packaging without publishing a release, open **Actions → Build Cadence desktop apps → Run workflow** on the default branch. Windows, macOS and Linux jobs each smoke-test the desktop shell, build their installers, run `node scripts/verify-desktop-build.mjs <platform>` and upload the verified artifacts.
+3. The macOS job runs `dist:mac:x64` and `dist:mac:arm64` as separate explicit steps, so both Intel and Apple silicon DMG/ZIP files are produced; on the macOS runner the verification step also uses `lipo` to confirm both architecture slices exist in packaged apps.
+4. To create the public v0.1.1 download release, push a tag `v0.1.1`. The tag push runs the same three build jobs; the release job first checks that the tag matches the `package.json` version, then builds the production site, packages and verifies fresh source/web ZIPs with `SHA256SUMS.txt`, writes `SHA256SUMS-desktop.txt`, runs `npm run verify:release-manifest` to confirm all eight desktop assets and both archives are present and covered by the checksum files, and only then attaches everything to the GitHub Release.
+5. Confirm the release contains the asset names in the table above and both checksum files before sharing the download links.
 
-Builds are unsigned unless the repository owner configures the optional signing secrets referenced by the workflow. macOS signing/notarisation and Windows signing have not been verified from this workspace.
+The `v0.1.0` release is published and must not be modified. Builds are unsigned unless the repository owner configures the optional signing secrets referenced by the workflow. macOS signing/notarisation and Windows signing have not been verified from this workspace; installed-package launch, update and uninstall checks on each operating system are also NOT RUN.
 
 ## PWA installation
 
@@ -81,7 +87,7 @@ AppImage and `.deb` desktop packages are built by the desktop workflow described
 
 ## Hosting the static build
 
-The release archive `release/Cadence-v0.1.0-web.zip` is the complete built site. It is relocatable: the manifest, icon paths and service worker scope are relative, so it works at a domain root or a project subpath. It includes `.nojekyll` and the generated `dist/sw.js` with a content-hash cache version.
+The release archive `release/Cadence-v0.1.1-web.zip` is the complete built site for the current source tree (the published v0.1.0 release carries its own `Cadence-v0.1.0-web.zip`). It is relocatable: the manifest, icon paths and service worker scope are relative, so it works at a domain root or a project subpath. It includes `.nojekyll` and the generated `dist/sw.js` with a content-hash cache version. The same site is live at <https://purysho.github.io/Cadence/>.
 
 ### Option A — GitHub Pages with the included workflow
 
@@ -92,7 +98,7 @@ The release archive `release/Cadence-v0.1.0-web.zip` is the complete built site.
 
 ### Option B — any static HTTPS host
 
-1. Extract `Cadence-v0.1.0-web.zip`.
+1. Extract `Cadence-v0.1.1-web.zip`.
 2. Upload the extracted files to the root (or a subfolder) of a static host that serves HTTPS, such as GitHub Pages, GitLab Pages, Cloudflare Pages or a school web server.
 3. Configure the host to serve `index.html` for directory requests. Cadence uses hash routes (`/#/library`, `/#/data`, `/#/help`), so no server-side SPA rewrite rules are needed.
 4. Do not rename `sw.js` or the `assets/` files; the generated worker precaches their exact built filenames.

@@ -31,7 +31,7 @@ In the PWA, a small amount of ordinary browser storage and Cache Storage is also
 
 ## Network activity
 
-**No telemetry.** Application source contains no analytics, tracking pixels, session replay, error-reporting SDKs, remote logging, WebSockets, beacons or feature-level `fetch`/`XMLHttpRequest` calls. Fonts and icons are bundled or system fonts; there are no remote runtime assets. The Content Security Policy restricts connections to the same origin. Desktop builds serve their bundled files from the local `cadence://app` origin through a custom protocol handler; the renderer has no Node.js access and all device-permission requests are denied. External `http`/`https` links open in the system browser.
+**No telemetry.** Application source contains no analytics, tracking pixels, session replay, error-reporting SDKs, remote logging, WebSockets, beacons or feature-level `fetch`/`XMLHttpRequest` calls. Fonts and icons are bundled or system fonts; there are no remote runtime assets. The Content Security Policy restricts connections to the same origin. In the automated browser suite, no cross-origin request is observed during a demo session and navigation to Help in either Chromium or Firefox. Desktop builds serve their bundled files from the local `cadence://app` origin through a custom protocol handler; the renderer has no Node.js access and all device-permission requests are denied. External `http`/`https` links open in the system browser.
 
 Two network-related behaviours still exist for the PWA and should be understood:
 
@@ -68,4 +68,4 @@ To erase data:
 
 ## Contact and changes
 
-Cadence does not collect contact details or run a accounts system. For school data queries, contact the school’s data-protection lead. Any change to this privacy model would require a new release and updated documentation; the current v0.1.0 model is strictly local.
+Cadence does not collect contact details or run an accounts system. For school data queries, contact the school’s data-protection lead. Any change to this privacy model would require a new release and updated documentation; the current v0.1.1 model is strictly local. Automated Playwright checks in Chromium and Firefox confirm that a demo session plus navigation to Help makes no cross-origin requests; this complements (and does not replace) the source scan in `scripts/check-release.mjs`. No independent security review or traffic capture has been performed.

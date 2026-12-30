@@ -1,11 +1,12 @@
 import { _electron as electron } from "@playwright/test";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const desktopDir = resolve(root, "desktop");
+const desktopVersion = JSON.parse(readFileSync(resolve(desktopDir, "package.json"), "utf8")).version;
 const distIndex = resolve(root, "dist", "index.html");
 if (!existsSync(distIndex)) throw new Error("dist/index.html is missing. Run npm run build first.");
 if (!existsSync(resolve(desktopDir, "node_modules", "electron"))) {
@@ -65,7 +66,7 @@ try {
     nodeExposed: typeof window.require !== "undefined" || typeof window.process !== "undefined",
   }));
   expect(bridge.isDesktop, "preload bridge is not exposed");
-  expect(bridge.version === "0.1.0", `unexpected desktop version ${bridge.version}`);
+  expect(bridge.version === desktopVersion, `unexpected desktop version ${bridge.version} (expected ${desktopVersion})`);
   expect(bridge.origin === "cadence://app", `unexpected origin ${bridge.origin}`);
   expect(bridge.secure, "custom origin is not a secure context");
   expect(!bridge.serviceWorkerControlled, "web service worker should not control the desktop build");
