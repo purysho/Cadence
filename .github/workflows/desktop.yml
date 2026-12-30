@@ -72,19 +72,40 @@ jobs:
       - name: Smoke-test desktop shell
         run: ${{ matrix.smoke }}
         timeout-minutes: 5
+        env:
+          # Ubuntu 24.04 restricts unprivileged user namespaces on hosted runners, so only the
+          # Linux CI smoke launch disables Chromium's OS sandbox. The app keeps sandbox: true.
+          CADENCE_SMOKE_NO_SANDBOX: "1"
+
+      - name: Configure optional code signing
+        shell: bash
+        env:
+          WIN_CSC_LINK_SECRET: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD_SECRET: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          MAC_CSC_LINK_SECRET: ${{ secrets.MAC_CSC_LINK }}
+          MAC_CSC_KEY_PASSWORD_SECRET: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          APPLE_ID_SECRET: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD_SECRET: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID_SECRET: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          # Unset secrets arrive as empty strings. electron-builder treats an empty CSC_LINK
+          # as a certificate path and fails, so only export credentials that are non-empty.
+          add_env() {
+            if [ -n "$2" ]; then
+              printf '%s=%s\n' "$1" "$2" >> "$GITHUB_ENV"
+            fi
+          }
+          add_env WIN_CSC_LINK "$WIN_CSC_LINK_SECRET"
+          add_env WIN_CSC_KEY_PASSWORD "$WIN_CSC_KEY_PASSWORD_SECRET"
+          add_env CSC_LINK "$MAC_CSC_LINK_SECRET"
+          add_env CSC_KEY_PASSWORD "$MAC_CSC_KEY_PASSWORD_SECRET"
+          add_env APPLE_ID "$APPLE_ID_SECRET"
+          add_env APPLE_APP_SPECIFIC_PASSWORD "$APPLE_APP_SPECIFIC_PASSWORD_SECRET"
+          add_env APPLE_TEAM_ID "$APPLE_TEAM_ID_SECRET"
 
       - name: Build desktop installers
         run: npm --prefix desktop run ${{ matrix.command }}
         timeout-minutes: 20
-        env:
-          # Optional signing/notarisation secrets. Unsigned builds are produced when these are empty.
-          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
-          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
-          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
-          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
 
       - name: List built installers
         shell: bash

@@ -88,9 +88,12 @@ check(readme.includes("## Desktop apps") && readme.includes("SHA256SUMS-desktop.
 const installDoc = text("docs/INSTALL.md");
 check(installDoc.includes("## Desktop apps") && installDoc.includes("SHA256SUMS-desktop.txt"), "installation guide covers desktop packages and checksums");
 const workflow = text(".github/workflows/desktop.yml");
-for (const term of ["windows-latest", "macos-latest", "ubuntu-latest", "dist:win", "dist:mac", "dist:linux", "node desktop/node_modules/electron/install.js", "xvfb-run -a npm run test:desktop", "SHA256SUMS-desktop.txt", "release/SHA256SUMS.txt", "binutils", "refs/tags/v", "softprops/action-gh-release"]) {
+for (const term of ["windows-latest", "macos-latest", "ubuntu-latest", "dist:win", "dist:mac", "dist:linux", "node desktop/node_modules/electron/install.js", "xvfb-run -a npm run test:desktop", "CADENCE_SMOKE_NO_SANDBOX", "Configure optional code signing", "SHA256SUMS-desktop.txt", "release/SHA256SUMS.txt", "binutils", "refs/tags/v", "softprops/action-gh-release"]) {
   check(workflow.includes(term), `desktop workflow includes ${term}`);
 }
+check(!/^\s*(?:CSC_LINK|CSC_KEY_PASSWORD|APPLE_ID|APPLE_APP_SPECIFIC_PASSWORD|APPLE_TEAM_ID|WIN_CSC_LINK|WIN_CSC_KEY_PASSWORD):\s*\$\{\{\s*secrets\./m.test(workflow), "desktop workflow does not pass empty signing secrets directly to electron-builder");
+const smoke = text("scripts/smoke-desktop.mjs");
+check(smoke.includes("CADENCE_SMOKE_NO_SANDBOX") && smoke.includes("--no-sandbox"), "desktop smoke supports the Linux CI no-sandbox flag");
 
 // Source must not reach the network or embed remote assets.
 function walk(dir) {

@@ -36,7 +36,7 @@ First complete release candidate for the B00–B08 programme. This is a technica
 ### Known limitations
 
 - No backend, accounts, cloud sync, multi-device merge, automatic marking, AI feedback, audio recording, ranking or telemetry.
-- Desktop installers are not committed to the repository. They are built by the desktop workflow, are unsigned unless signing secrets are configured, and have no automatic updater or app-store listing. The workflow has not been executed on GitHub from this workspace.
+- Desktop installers are not committed to the repository. They are built by the desktop workflow, are unsigned unless signing secrets are configured, and have no automatic updater or app-store listing. In GitHub run #1 the Windows job passed and uploaded its installers; macOS and Linux failed on an empty signing variable and the Ubuntu 24.04 sandbox restriction respectively. Both fixes are included, but a successful all-platform rerun and the tagged release job have not yet been observed.
 - Desktop package metadata uses placeholder `https://cadence.invalid` and `maintainers@cadence.invalid` values until the owner supplies real public URLs.
 - The three starter rubrics are unvalidated drafts, not examination-board or CEFR standards.
 - Backup format version 1 is exact; no migration from future schema versions is assumed.

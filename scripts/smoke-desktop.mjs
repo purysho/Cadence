@@ -29,9 +29,12 @@ function electronExecutable() {
 }
 
 const userData = mkdtempSync(join(tmpdir(), "cadence-desktop-smoke-"));
+// GitHub's Ubuntu 24.04 runners restrict unprivileged user namespaces, so the Linux CI
+// smoke launch passes --no-sandbox. Local runs and the shipped app keep sandbox: true.
+const noSandboxArgs = process.platform === "linux" && process.env.CADENCE_SMOKE_NO_SANDBOX === "1" ? ["--no-sandbox"] : [];
 const launch = () => electron.launch({
   executablePath: electronExecutable(),
-  args: [desktopDir],
+  args: [...noSandboxArgs, desktopDir],
   cwd: root,
   env: { ...process.env, CADENCE_USER_DATA_DIR: userData, ELECTRON_DISABLE_SECURITY_WARNINGS: "true" },
 });
