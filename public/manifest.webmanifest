@@ -1,0 +1,25 @@
+{
+  "name": "Cadence — assessment workbench",
+  "short_name": "Cadence",
+  "description": "A free, local-first live assessment workbench for teacher-entered criterion marks. Works offline; no accounts, tracking or AI grading.",
+  "lang": "en-GB",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F3EFE5",
+  "theme_color": "#17323A",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Open the synthetic demo", "url": "./#/" },
+    { "name": "Rubric library", "url": "./#/library" },
+    { "name": "Backups and data", "url": "./#/data" }
+  ]
+}

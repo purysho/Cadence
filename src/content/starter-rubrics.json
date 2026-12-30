@@ -1,0 +1,251 @@
+[
+  {
+    "id": "rub_cd_r001_v1",
+    "logicalId": "cd-r001",
+    "revision": 1,
+    "title": "Spoken communication — paired or individual",
+    "subject": "Oral language and communication",
+    "audience": "Teacher-selected classroom oral tasks",
+    "objective": "Record observed task response, fluency, vocabulary, grammar and intelligibility independently for each learner. This is an original draft, not an external qualification rubric.",
+    "mode": "points",
+    "criteria": [
+      {
+        "id": "r001_task",
+        "title": "Task and ideas",
+        "description": "Address the prompt, contribute relevant ideas and respond to a partner or question.",
+        "maxTicks": 40,
+        "stepTicks": 4,
+        "anchors": [
+          { "minTicks": 0, "maxTicks": 8, "label": "Limited", "descriptor": "Little assessable task response, if the observed evidence allows a mark." },
+          { "minTicks": 12, "maxTicks": 20, "label": "Developing", "descriptor": "Some relevant contribution with limited development." },
+          { "minTicks": 24, "maxTicks": 32, "label": "Secure", "descriptor": "Relevant ideas with clear supporting detail." },
+          { "minTicks": 36, "maxTicks": 40, "label": "Strong", "descriptor": "Sustained, well-developed and appropriate contribution." }
+        ],
+        "snippets": [
+          { "id": "r001_s1", "text": "Your response addressed the task clearly." },
+          { "id": "r001_s2", "text": "Develop your reasons with one specific example." }
+        ]
+      },
+      {
+        "id": "r001_fluency",
+        "title": "Fluency and coherence",
+        "description": "Connect ideas and respond with understandable flow.",
+        "maxTicks": 40,
+        "stepTicks": 4,
+        "anchors": [
+          { "minTicks": 0, "maxTicks": 8, "label": "Limited", "descriptor": "Sustained communication is difficult on the observed task." },
+          { "minTicks": 12, "maxTicks": 20, "label": "Developing", "descriptor": "Fragmented speech with some understandable sequences." },
+          { "minTicks": 24, "maxTicks": 32, "label": "Secure", "descriptor": "Generally coherent with occasional hesitation." },
+          { "minTicks": 36, "maxTicks": 40, "label": "Strong", "descriptor": "Coherent, sustained and appropriately paced." }
+        ],
+        "snippets": [
+          { "id": "r001_s3", "text": "Practise linking short ideas into a longer response." },
+          { "id": "r001_s4", "text": "Allow yourself thinking time, then continue in a complete sentence." }
+        ]
+      },
+      {
+        "id": "r001_vocab",
+        "title": "Vocabulary",
+        "description": "Use vocabulary that is appropriate and understandable for the task.",
+        "maxTicks": 40,
+        "stepTicks": 4,
+        "anchors": [
+          { "minTicks": 0, "maxTicks": 8, "label": "Limited", "descriptor": "Limited usable vocabulary in the observed response." },
+          { "minTicks": 12, "maxTicks": 20, "label": "Developing", "descriptor": "Sufficient basic vocabulary with recurring difficulty." },
+          { "minTicks": 24, "maxTicks": 32, "label": "Secure", "descriptor": "Generally appropriate range of vocabulary." },
+          { "minTicks": 36, "maxTicks": 40, "label": "Strong", "descriptor": "Flexible and precise vocabulary suited to the task." }
+        ],
+        "snippets": [
+          { "id": "r001_s5", "text": "Use a more precise word for one of your key ideas." }
+        ]
+      },
+      {
+        "id": "r001_grammar",
+        "title": "Grammar",
+        "description": "Use language structures that support clear meaning.",
+        "maxTicks": 40,
+        "stepTicks": 4,
+        "anchors": [
+          { "minTicks": 0, "maxTicks": 8, "label": "Limited", "descriptor": "Errors substantially block the observed message." },
+          { "minTicks": 12, "maxTicks": 20, "label": "Developing", "descriptor": "Basic structures communicate some meaning." },
+          { "minTicks": 24, "maxTicks": 32, "label": "Secure", "descriptor": "Generally understandable structures with some errors." },
+          { "minTicks": 36, "maxTicks": 40, "label": "Strong", "descriptor": "Varied and controlled structures appropriate to the level." }
+        ],
+        "snippets": [
+          { "id": "r001_s6", "text": "Check verb endings in your next response." }
+        ]
+      },
+      {
+        "id": "r001_intelligibility",
+        "title": "Pronunciation / intelligibility",
+        "description": "How readily the listener can understand the observed speech. This is not accent conformity.",
+        "maxTicks": 40,
+        "stepTicks": 4,
+        "anchors": [
+          { "minTicks": 0, "maxTicks": 8, "label": "Limited", "descriptor": "Meaning is frequently difficult to understand on the observed task." },
+          { "minTicks": 12, "maxTicks": 20, "label": "Developing", "descriptor": "Some understandable speech with difficulty." },
+          { "minTicks": 24, "maxTicks": 32, "label": "Secure", "descriptor": "Generally clear speech with occasional difficulty." },
+          { "minTicks": 36, "maxTicks": 40, "label": "Strong", "descriptor": "Consistently clear and comprehensible speech." }
+        ],
+        "snippets": [
+          { "id": "r001_s7", "text": "Practise making the key words clear." }
+        ]
+      }
+    ],
+    "bands": [],
+    "policy": "cd-score-v1",
+    "review": "draft_review_pending",
+    "provenance": "Original Purysho draft; review pending. Not an IELTS, CEFR or exam-board rubric.",
+    "createdAt": "2026-12-30T00:00:00.000Z",
+    "starterId": "CD-R001",
+    "isStarter": true
+  },
+  {
+    "id": "rub_cd_r002_v1",
+    "logicalId": "cd-r002",
+    "revision": 1,
+    "title": "Short presentation or demonstration",
+    "subject": "Presentations across subjects",
+    "audience": "Teacher-selected individual presentations",
+    "objective": "Record a concise judgement of relevance, organisation, supporting explanation and communication. Review descriptors for the age group and subject before use.",
+    "mode": "points",
+    "criteria": [
+      {
+        "id": "r002_content",
+        "title": "Content relevance",
+        "description": "Central message and factual relevance to the supplied task. Assess source accuracy only when the task scope supports it.",
+        "maxTicks": 20,
+        "stepTicks": 4,
+        "anchors": [
+          { "minTicks": 0, "maxTicks": 4, "label": "Developing", "descriptor": "Developing a central message for the observed task." },
+          { "minTicks": 8, "maxTicks": 12, "label": "Partial", "descriptor": "Partly relevant or mostly appropriate with some gaps." },
+          { "minTicks": 16, "maxTicks": 20, "label": "Effective", "descriptor": "Consistently relevant and focused on the task." }
+        ],
+        "snippets": []
+      },
+      {
+        "id": "r002_org",
+        "title": "Organisation",
+        "description": "Sequence, signposting and an understandable conclusion.",
+        "maxTicks": 20,
+        "stepTicks": 4,
+        "anchors": [
+          { "minTicks": 0, "maxTicks": 4, "label": "Developing", "descriptor": "Developing sequence or signposting on the observed task." },
+          { "minTicks": 8, "maxTicks": 12, "label": "Partial", "descriptor": "Mostly clear sequence with some unclear transitions." },
+          { "minTicks": 16, "maxTicks": 20, "label": "Effective", "descriptor": "Consistently clear structure leading to an understandable conclusion." }
+        ],
+        "snippets": [
+          { "id": "r002_s3", "text": "Finish by connecting your conclusion to the original question." }
+        ]
+      },
+      {
+        "id": "r002_evidence",
+        "title": "Supporting evidence and explanation",
+        "description": "Relevant example, demonstration or reasoning used to support the presentation.",
+        "maxTicks": 20,
+        "stepTicks": 4,
+        "anchors": [
+          { "minTicks": 0, "maxTicks": 4, "label": "Developing", "descriptor": "Developing use of examples or reasoning." },
+          { "minTicks": 8, "maxTicks": 12, "label": "Partial", "descriptor": "Some relevant support, partly explained." },
+          { "minTicks": 16, "maxTicks": 20, "label": "Effective", "descriptor": "Consistently relevant and well-explained support." }
+        ],
+        "snippets": [
+          { "id": "r002_s2", "text": "Use one concrete example to support your explanation." }
+        ]
+      },
+      {
+        "id": "r002_comm",
+        "title": "Communication",
+        "description": "Intelligibility, clear use of permitted supporting visuals and audience awareness. Do not penalise accessibility adjustments or accent.",
+        "maxTicks": 20,
+        "stepTicks": 4,
+        "anchors": [
+          { "minTicks": 0, "maxTicks": 4, "label": "Developing", "descriptor": "Developing clarity or audience awareness on the observed task." },
+          { "minTicks": 8, "maxTicks": 12, "label": "Partial", "descriptor": "Mostly clear communication with some difficulty." },
+          { "minTicks": 16, "maxTicks": 20, "label": "Effective", "descriptor": "Consistently clear and appropriate for the audience." }
+        ],
+        "snippets": [
+          { "id": "r002_s1", "text": "Make the main point clear near the beginning." }
+        ]
+      }
+    ],
+    "bands": [],
+    "policy": "cd-score-v1",
+    "review": "draft_review_pending",
+    "provenance": "Original Purysho draft; review pending. Adapt criteria and descriptors to the task and learner context.",
+    "createdAt": "2026-12-30T00:00:00.000Z",
+    "starterId": "CD-R002",
+    "isStarter": true
+  },
+  {
+    "id": "rub_cd_r003_v1",
+    "logicalId": "cd-r003",
+    "revision": 1,
+    "title": "Classroom practical inquiry",
+    "subject": "Practical science and data collection",
+    "audience": "Teacher-supervised classroom demonstrations",
+    "objective": "Record planning, observation and interpretation for a classroom practical. This is not a safety qualification or an automated judgement of experiment validity.",
+    "mode": "weighted",
+    "criteria": [
+      {
+        "id": "r003_plan",
+        "title": "Plan and justification",
+        "description": "Propose a workable approach and explain why it is appropriate for the question.",
+        "maxTicks": 40,
+        "stepTicks": 2,
+        "weightBps": 2000,
+        "anchors": [
+          { "minTicks": 0, "maxTicks": 10, "label": "Beginning", "descriptor": "Up to 25% of the criterion: limited plan or justification." },
+          { "minTicks": 12, "maxTicks": 20, "label": "Developing", "descriptor": "30–50%: partly workable plan with limited justification." },
+          { "minTicks": 22, "maxTicks": 32, "label": "Secure", "descriptor": "55–80%: workable plan with relevant justification." },
+          { "minTicks": 34, "maxTicks": 40, "label": "Strong", "descriptor": "85–100%: well-justified and appropriate plan." }
+        ],
+        "snippets": [
+          { "id": "r003_s1", "text": "Explain why your comparison is appropriate." }
+        ]
+      },
+      {
+        "id": "r003_procedure",
+        "title": "Procedure and recorded observations",
+        "description": "Carry out the planned procedure and record observations with appropriate units.",
+        "maxTicks": 80,
+        "stepTicks": 2,
+        "weightBps": 5000,
+        "anchors": [
+          { "minTicks": 0, "maxTicks": 20, "label": "Beginning", "descriptor": "Up to 25%: limited procedure or observations." },
+          { "minTicks": 24, "maxTicks": 40, "label": "Developing", "descriptor": "30–50%: partly consistent procedure and recording." },
+          { "minTicks": 44, "maxTicks": 64, "label": "Secure", "descriptor": "55–80%: consistent procedure with generally clear observations." },
+          { "minTicks": 68, "maxTicks": 80, "label": "Strong", "descriptor": "85–100%: careful, consistent procedure and clear observations." }
+        ],
+        "snippets": [
+          { "id": "r003_s2", "text": "Record your observations with units." }
+        ]
+      },
+      {
+        "id": "r003_interpret",
+        "title": "Interpretation and explanation",
+        "description": "Explain what the observations show and distinguish observation from conclusion.",
+        "maxTicks": 40,
+        "stepTicks": 2,
+        "weightBps": 3000,
+        "anchors": [
+          { "minTicks": 0, "maxTicks": 10, "label": "Beginning", "descriptor": "Up to 25%: limited interpretation of observations." },
+          { "minTicks": 12, "maxTicks": 20, "label": "Developing", "descriptor": "30–50%: partial interpretation with gaps." },
+          { "minTicks": 22, "maxTicks": 32, "label": "Secure", "descriptor": "55–80%: relevant interpretation linked to observations." },
+          { "minTicks": 34, "maxTicks": 40, "label": "Strong", "descriptor": "85–100%: clear, well-supported interpretation." }
+        ],
+        "snippets": [
+          { "id": "r003_s3", "text": "Distinguish what you observed from what you concluded." },
+          { "id": "r003_s4", "text": "Identify one limitation of your evidence." }
+        ]
+      }
+    ],
+    "bands": [],
+    "policy": "cd-score-v1",
+    "review": "draft_review_pending",
+    "provenance": "Original Purysho draft; review pending. Weighted example for classroom use, not an official practical qualification.",
+    "createdAt": "2026-12-30T00:00:00.000Z",
+    "starterId": "CD-R003",
+    "isStarter": true
+  }
+]

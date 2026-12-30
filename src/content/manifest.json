@@ -1,0 +1,53 @@
+[
+  {
+    "id": "CD-R001",
+    "revisionId": "rub_cd_r001_v1",
+    "version": 1,
+    "title": "Spoken communication — paired or individual",
+    "subject": "Oral language and communication",
+    "audience": "Teacher-selected classroom oral tasks",
+    "mode": "points",
+    "criteria": 5,
+    "maximum": "50 points",
+    "increment": "Whole points by default; the teacher may revise to half or quarter points.",
+    "provenance": "Original Purysho draft; review pending",
+    "rights": "Original content created for Cadence. Proposed CC0-1.0 for content after owner confirmation.",
+    "reviewStatus": "draft_review_pending",
+    "rationale": "A familiar five-criterion structure to rehearse paired or individual marking without copying an external examination rubric.",
+    "limits": "Not an IELTS, CEFR or exam-board standard. Teachers must judge whether each learner can show independent evidence and must not penalise disability, accent or cultural background."
+  },
+  {
+    "id": "CD-R002",
+    "revisionId": "rub_cd_r002_v1",
+    "version": 1,
+    "title": "Short presentation or demonstration",
+    "subject": "Presentations across subjects",
+    "audience": "Teacher-selected individual presentations",
+    "mode": "points",
+    "criteria": 4,
+    "maximum": "20 points",
+    "increment": "Whole points.",
+    "provenance": "Original Purysho draft; review pending",
+    "rights": "Original content created for Cadence. Proposed CC0-1.0 for content after owner confirmation.",
+    "reviewStatus": "draft_review_pending",
+    "rationale": "A compact four-criterion oral presentation rubric with plain-language descriptors.",
+    "limits": "Descriptors are broad and must be adapted for age, subject and approved accessibility arrangements."
+  },
+  {
+    "id": "CD-R003",
+    "revisionId": "rub_cd_r003_v1",
+    "version": 1,
+    "title": "Classroom practical inquiry",
+    "subject": "Practical science and data collection",
+    "audience": "Teacher-supervised classroom demonstrations",
+    "mode": "weighted",
+    "criteria": 3,
+    "maximum": "Unweighted 40 points; weighted 20% / 50% / 30%",
+    "increment": "Half points.",
+    "provenance": "Original Purysho draft; review pending",
+    "rights": "Original content created for Cadence. Proposed CC0-1.0 for content after owner confirmation.",
+    "reviewStatus": "draft_review_pending",
+    "rationale": "Shows exact weighted arithmetic and non-uniform criterion maxima in a classroom practical context.",
+    "limits": "Not a safety certification or professional competence decision. Cadence cannot judge experimental validity or safety."
+  }
+]
